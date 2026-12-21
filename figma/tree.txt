@@ -1,0 +1,200 @@
+Hamza Usman — Premium Portfolio / 2026 [FRAME 2:2] (0,0 1440x3567) fill=#f9f9f7
+  01 / Header [FRAME 10:2] (0,0 1440x88) fill=#f9f9f7
+    Wordmark [TEXT 10:3] (110,24 64x38) fill=#0e1117 TEXT="HU." FONT=Manrope 800 27px/37 ls0
+    Wordmark descriptor [TEXT 10:4] (170,28 180x17) fill=#0e1117 TEXT="HAMZA USMAN" FONT=Inter 700 12px/15 ls0
+    Role line [TEXT 10:5] (170,47 250x13) fill=#636b78 TEXT="AUTOMATION  /  DIGITAL PRODUCTS" FONT=Inter 500 9px/11 ls0
+    Nav link / Work [TEXT 10:6] (740,36 80x17) fill=#0e1117 TEXT="Work" FONT=Inter 500 12px/15 ls0
+    Nav link / Services [TEXT 10:7] (830,36 80x17) fill=#0e1117 TEXT="Services" FONT=Inter 500 12px/15 ls0
+    Nav link / About [TEXT 10:8] (940,36 80x17) fill=#0e1117 TEXT="About" FONT=Inter 500 12px/15 ls0
+    Availability [TEXT 10:9] (1030,37 190x14) fill=#38784d TEXT="●  AVAILABLE FOR PROJECTS" FONT=Inter 600 10px/12 ls0
+    CTA / Let's talk [FRAME 10:10] (1220,19 120x48) fill=#294ad4 r=3
+      CTA label [TEXT 10:11] (1236,34 72x18) fill=#ffffff TEXT="Let's talk" FONT=Inter 600 13px/16 ls0
+      CTA arrow [TEXT 10:12] (1313,32 16x22) fill=#ffffff TEXT="↗" FONT=Inter 700 16px/19 ls0
+  02 / Hero [FRAME 10:13] (0,88 1440x600) fill=#f9f9f7
+    Eyebrow [TEXT 10:14] (112,188 600x15) fill=#294ad4 TEXT="HAMZA USMAN / INDEPENDENT DEVELOPER" FONT=Inter 700 12px/15 ls0
+    Hero headline [TEXT 10:15] (108,224 640x144) fill=#0e1117 TEXT="I automate workflows\nand build web apps." FONT=Manrope 800 60px/72 ls0
+    Hero description [TEXT 10:16] (112,396 570x60) fill=#636b78 TEXT="I build tools for tasks like routing new enquiries, sending follow-ups and managing records. I also design and develop websites." FONT=Inter 400 19px/30 ls0
+    CTA / Explore my work [FRAME 10:17] (112,516 190x48) fill=#294ad4 r=3
+      CTA label [TEXT 10:18] (128,531 142x16) fill=#ffffff TEXT="See project examples" FONT=Inter 600 13px/16 ls0
+      CTA arrow [TEXT 10:19] (275,529 16x22) fill=#ffffff TEXT="↗" FONT=Inter 700 16px/19 ls0
+    Hero secondary [TEXT 10:20] (330,665 180x17) fill=#0e1117 TEXT="Scroll to explore  ↓" FONT=Inter 500 12px/15 ls0
+    Hero coordinates [TEXT 10:21] (114,778 510x14) fill=#636b78 TEXT="01 / 07     AUTOMATION     WEB & APP DEVELOPMENT" FONT=Inter 600 10px/12 ls0
+    Hero / Product interface showcase [FRAME 10:22] (780,189 550x386)
+      Automation product preview [FRAME 10:23] (780,189 500x350) fill=#ffffff r=5 stroke=#d1d4d6/1
+        Browser chrome [RECTANGLE 10:24] (780,189 500x34) fill=#f0f1f0 r=5
+        Browser dot [RECTANGLE 10:25] (795,203 5x5) fill=#d96b5e r=3
+        Browser dot [RECTANGLE 10:26] (808,203 5x5) fill=#deb05e r=3
+        Browser dot [RECTANGLE 10:27] (821,203 5x5) fill=#63ad7d r=3
+        Address bar [RECTANGLE 10:28] (940,199 190x13) fill=#e3e5e3 r=3
+        Product brand [TEXT 10:29] (802,243 250x14) fill=#294ad4 TEXT="FLOW / OPERATIONS" FONT=Inter 700 10px/12 ls0
+        Product heading [TEXT 10:30] (802,272 300x32) fill=#0e1117 TEXT="Lead management" FONT=Manrope 700 23px/31 ls0
+        Product subheading [TEXT 10:31] (802,305 300x13) fill=#636b78 TEXT="Example dashboard · Sample data" FONT=Inter 400 11px/13 ls0
+        Metric / New leads [FRAME 10:32] (802,343 140x70) fill=#f6f7f7 r=3
+          Metric value [TEXT 10:33] (814,353 110x28) fill=#0e1117 TEXT="128" FONT=Manrope 700 20px/27 ls0
+          Metric label [TEXT 10:34] (814,383 110x13) fill=#636b78 TEXT="New leads" FONT=Inter 400 9px/11 ls0
+        Metric / Qualified [FRAME 10:35] (964,343 140x70) fill=#f6f7f7 r=3
+          Metric value [TEXT 10:36] (976,353 110x28) fill=#0e1117 TEXT="42" FONT=Manrope 700 20px/27 ls0
+          Metric label [TEXT 10:37] (976,383 110x13) fill=#636b78 TEXT="Qualified" FONT=Inter 400 9px/11 ls0
+        Metric / Response rate [FRAME 10:38] (1126,343 140x70) fill=#f6f7f7 r=3
+          Metric value [TEXT 10:39] (1138,353 110x28) fill=#0e1117 TEXT="96%" FONT=Manrope 700 20px/27 ls0
+          Metric label [TEXT 10:40] (1138,383 110x13) fill=#636b78 TEXT="Response rate" FONT=Inter 400 9px/11 ls0
+        Activity heading [TEXT 10:41] (802,435 200x15) fill=#0e1117 TEXT="Recent activity" FONT=Inter 600 11px/13 ls0
+        Grid rule [RECTANGLE 10:42] (802,460 456x1) fill=#e5e8e8
+        Activity name [TEXT 10:43] (802,467 180x13) fill=#0e1117 TEXT="Website enquiry" FONT=Inter 400 9px/11 ls0
+        Activity time [TEXT 10:44] (1010,467 100x13) fill=#636b78 TEXT="Just now" FONT=Inter 400 9px/11 ls0
+        Activity status [TEXT 10:45] (1185,467 60x11) fill=#294ad4 TEXT="NEW" FONT=Inter 700 8px/10 ls0
+        Grid rule [RECTANGLE 10:46] (802,485 456x1) fill=#e5e8e8
+        Activity name [TEXT 10:47] (802,492 180x13) fill=#0e1117 TEXT="Lead qualified" FONT=Inter 400 9px/11 ls0
+        Activity time [TEXT 10:48] (1010,492 100x13) fill=#636b78 TEXT="12 min ago" FONT=Inter 400 9px/11 ls0
+        Activity status [TEXT 10:49] (1185,492 60x11) fill=#294ad4 TEXT="AI" FONT=Inter 700 8px/10 ls0
+        Grid rule [RECTANGLE 10:50] (802,510 456x1) fill=#e5e8e8
+        Activity name [TEXT 10:51] (802,517 180x13) fill=#0e1117 TEXT="Follow-up sent" FONT=Inter 400 9px/11 ls0
+        Activity time [TEXT 10:52] (1010,517 100x13) fill=#636b78 TEXT="28 min ago" FONT=Inter 400 9px/11 ls0
+        Activity status [TEXT 10:53] (1185,517 60x11) fill=#294ad4 TEXT="DONE" FONT=Inter 700 8px/10 ls0
+      Website responsive preview [FRAME 10:54] (955,585 355x210) fill=#0e1117 r=5
+        Site label [TEXT 10:55] (973,603 220x13) fill=#b2bfd1 TEXT="DIGITAL / STUDIO" FONT=Inter 700 9px/11 ls0
+        Site heading [TEXT 10:56] (973,639 200x72) fill=#ffffff TEXT="Ideas into\nexperiences." FONT=Manrope 700 29px/40 ls0
+        Site CTA [RECTANGLE 10:57] (973,730 95x26) fill=#294ad4 r=2
+        Site image block [RECTANGLE 10:58] (1185,637 105x136) fill=#30406b r=3
+        Site image detail [RECTANGLE 10:59] (1199,651 77x108) fill=#5770b8 r=2
+    Hero caption [TEXT 10:60] (780,555 500x13) fill=#636b78 TEXT="LEAD MANAGEMENT / INTERFACE CONCEPT" FONT=Inter 500 11px/13 ls0
+    Grid rule [RECTANGLE 10:61] (110,638 1220x1) fill=#d6d9d9
+  05 / Selected work [FRAME 10:81] (0,688 1440x1380) fill=#f9f9f7
+    Eyebrow [TEXT 10:82] (112,754 600x15) fill=#294ad4 TEXT="PORTFOLIO" FONT=Inter 700 12px/15 ls0
+    Work heading [TEXT 10:83] (108,788 780x63) fill=#0e1117 TEXT="Project examples" FONT=Manrope 700 46px/63 ls0
+    Work intro [TEXT 10:84] (112,859 780x25) fill=#636b78 TEXT="Three concepts: a lead workflow, an online store and a school admin dashboard." FONT=Inter 400 16px/25 ls0
+    Work count [TEXT 10:85] (1110,854 220x14) fill=#636b78 TEXT="03 FEATURED PROJECTS" FONT=Inter 700 10px/12 ls0
+    Case study / Workflow automation [FRAME 10:86] (112,913 1216x390) fill=#ffffff r=4 stroke=#dbdede/1
+      Workflow visual [FRAME 10:87] (112,913 700x390) fill=#edf1f7 r=4
+        Visual label [TEXT 10:88] (140,937 300x13) fill=#294ad4 TEXT="HOW AN ENQUIRY MOVES" FONT=Inter 700 11px/13 ls0
+        Workflow node / Capture [FRAME 10:89] (140,1058 132x100) fill=#ffffff r=4 stroke=#d6dee8/1
+          Node index [TEXT 10:90] (154,1070 40x13) fill=#294ad4 TEXT="01" FONT=Inter 700 9px/11 ls0
+          Node name [TEXT 10:91] (154,1098 110x18) fill=#0e1117 TEXT="Capture" FONT=Manrope 700 13px/18 ls0
+          Node status [TEXT 10:92] (154,1130 100x10) fill=#636b78 TEXT="ENQUIRY" FONT=Inter 500 8px/10 ls0
+        Node connector [TEXT 10:93] (277,1097 22x22) fill=#294ad4 TEXT="→" FONT=Inter 700 16px/19 ls0
+        Workflow node / Qualify [FRAME 10:94] (304,1058 132x100) fill=#ffffff r=4 stroke=#d6dee8/1
+          Node index [TEXT 10:95] (318,1070 40x13) fill=#294ad4 TEXT="02" FONT=Inter 700 9px/11 ls0
+          Node name [TEXT 10:96] (318,1098 110x18) fill=#0e1117 TEXT="Qualify" FONT=Manrope 700 13px/18 ls0
+          Node status [TEXT 10:97] (318,1130 100x10) fill=#636b78 TEXT="CHECK FIT" FONT=Inter 500 8px/10 ls0
+        Node connector [TEXT 10:98] (441,1097 22x22) fill=#294ad4 TEXT="→" FONT=Inter 700 16px/19 ls0
+        Workflow node / Route [FRAME 10:99] (468,1058 132x100) fill=#ffffff r=4 stroke=#d6dee8/1
+          Node index [TEXT 10:100] (482,1070 40x13) fill=#294ad4 TEXT="03" FONT=Inter 700 9px/11 ls0
+          Node name [TEXT 10:101] (482,1098 110x18) fill=#0e1117 TEXT="Route" FONT=Manrope 700 13px/18 ls0
+          Node status [TEXT 10:102] (482,1130 100x10) fill=#636b78 TEXT="ASSIGN OWNER" FONT=Inter 500 8px/10 ls0
+        Node connector [TEXT 10:103] (605,1097 22x22) fill=#294ad4 TEXT="→" FONT=Inter 700 16px/19 ls0
+        Workflow node / Follow up [FRAME 10:104] (632,1058 132x100) fill=#ffffff r=4 stroke=#d6dee8/1
+          Node index [TEXT 10:105] (646,1070 40x13) fill=#294ad4 TEXT="04" FONT=Inter 700 9px/11 ls0
+          Node name [TEXT 10:106] (646,1098 110x18) fill=#0e1117 TEXT="Follow up" FONT=Manrope 700 13px/18 ls0
+          Node status [TEXT 10:107] (646,1130 100x10) fill=#636b78 TEXT="SEND REPLY" FONT=Inter 500 8px/10 ls0
+        Workflow footer [TEXT 10:108] (140,1213 550x17) fill=#636b78 TEXT="A connected process from first enquiry to next action." FONT=Inter 400 12px/15 ls0
+      Project number [TEXT 10:109] (856,955 420x13) fill=#294ad4 TEXT="01 / AUTOMATION CONCEPT" FONT=Inter 700 11px/13 ls0
+      Project title [TEXT 10:110] (856,993 420x78) fill=#0e1117 TEXT="Lead workflow\nautomation" FONT=Manrope 700 31px/42 ls0
+      Project description [TEXT 10:111] (856,1091 410x50) fill=#636b78 TEXT="Capture new enquiries, check which are a fit, assign them to the right person and trigger a follow-up." FONT=Inter 400 16px/25 ls0
+      Project meta [TEXT 10:112] (856,1199 420x13) fill=#0e1117 TEXT="PROCESS DESIGN   ·   INTEGRATIONS   ·   AI" FONT=Inter 600 9px/11 ls0
+      Project action [TEXT 10:113] (856,1251 280x16) fill=#294ad4 TEXT="Explore concept  ↗" FONT=Inter 600 13px/16 ls0
+    Case study / Website design [FRAME 10:114] (112,1338 590x560) fill=#ffffff r=4 stroke=#dbdede/1
+      Ecommerce website preview [FRAME 10:115] (130,1356 554x280) fill=#f5f5f0 r=5 stroke=#d1d4d6/1
+        Browser chrome [RECTANGLE 10:116] (130,1356 554x34) fill=#f0f1f0 r=5
+        Browser dot [RECTANGLE 10:117] (145,1370 5x5) fill=#d96b5e r=3
+        Browser dot [RECTANGLE 10:118] (158,1370 5x5) fill=#deb05e r=3
+        Browser dot [RECTANGLE 10:119] (171,1370 5x5) fill=#63ad7d r=3
+        Address bar [RECTANGLE 10:120] (307,1366 211x13) fill=#e3e5e3 r=3
+        Store logo [TEXT 10:121] (148,1408 220x14) fill=#0e1117 TEXT="FORM / GOODS" FONT=Inter 700 10px/12 ls0
+        Store headline [TEXT 10:122] (148,1448 250x68) fill=#0e1117 TEXT="Objects for\neveryday living." FONT=Manrope 700 27px/37 ls0
+        Store product 1 [RECTANGLE 10:123] (440,1418 105x190) fill=#d1dbc4 r=3
+        Store product 2 [RECTANGLE 10:124] (560,1418 105x190) fill=#d9d6c9 r=3
+      Project number [TEXT 10:125] (136,1664 360x13) fill=#294ad4 TEXT="02 / STOREFRONT CONCEPT" FONT=Inter 700 11px/13 ls0
+      Project title [TEXT 10:126] (136,1698 500x32) fill=#0e1117 TEXT="Commerce website" FONT=Manrope 700 23px/31 ls0
+      Project description [TEXT 10:127] (136,1743 530x48) fill=#636b78 TEXT="A storefront designed around two tasks: comparing products and placing an order." FONT=Inter 400 16px/24 ls0
+      Project meta [TEXT 10:128] (136,1828 500x13) fill=#0e1117 TEXT="UI DESIGN   ·   RESPONSIVE DEVELOPMENT" FONT=Inter 600 9px/11 ls0
+      Project action [TEXT 10:129] (136,1863 300x16) fill=#294ad4 TEXT="Explore concept  ↗" FONT=Inter 600 13px/16 ls0
+    Case study / Institute management dashboard [FRAME 10:130] (738,1338 590x560) fill=#ffffff r=4 stroke=#dbdede/1
+      Institute dashboard preview [FRAME 10:131] (756,1356 554x280) fill=#f5f7fa r=5 stroke=#d1d4d6/1
+        Browser chrome [RECTANGLE 10:132] (756,1356 554x34) fill=#f0f1f0 r=5
+        Browser dot [RECTANGLE 10:133] (771,1370 5x5) fill=#d96b5e r=3
+        Browser dot [RECTANGLE 10:134] (784,1370 5x5) fill=#deb05e r=3
+        Browser dot [RECTANGLE 10:135] (797,1370 5x5) fill=#63ad7d r=3
+        Address bar [RECTANGLE 10:136] (933,1366 211x13) fill=#e3e5e3 r=3
+        Dashboard sidebar [FRAME 10:137] (756,1390 95x246) fill=#0e1117
+          Dashboard logo [TEXT 10:138] (768,1408 70x13) fill=#ffffff TEXT="CAMPUS" FONT=Inter 700 9px/11 ls0
+          Dashboard nav item [RECTANGLE 10:139] (768,1448 68x5) fill=#d1e875 r=2
+          Dashboard nav item [RECTANGLE 10:140] (768,1479 68x5) fill=#6b758a r=2
+          Dashboard nav item [RECTANGLE 10:141] (768,1510 68x5) fill=#6b758a r=2
+          Dashboard nav item [RECTANGLE 10:142] (768,1541 68x5) fill=#6b758a r=2
+          Dashboard nav item [RECTANGLE 10:143] (768,1572 68x5) fill=#6b758a r=2
+        Dashboard title [TEXT 10:144] (872,1410 280x21) fill=#0e1117 TEXT="Institute overview" FONT=Manrope 700 15px/20 ls0
+        Dashboard metric [FRAME 10:145] (872,1446 122x64) fill=#ffffff r=3 stroke=#dee0e5/1
+          Metric [TEXT 10:146] (882,1456 95x24) fill=#0e1117 TEXT="1,248" FONT=Manrope 700 17px/23 ls0
+          Metric label [TEXT 10:147] (882,1485 95x11) fill=#636b78 TEXT="Students" FONT=Inter 400 8px/10 ls0
+        Dashboard metric [FRAME 10:148] (1009,1446 122x64) fill=#ffffff r=3 stroke=#dee0e5/1
+          Metric [TEXT 10:149] (1019,1456 95x24) fill=#0e1117 TEXT="42" FONT=Manrope 700 17px/23 ls0
+          Metric label [TEXT 10:150] (1019,1485 95x11) fill=#636b78 TEXT="Teachers" FONT=Inter 400 8px/10 ls0
+        Dashboard metric [FRAME 10:151] (1146,1446 122x64) fill=#ffffff r=3 stroke=#dee0e5/1
+          Metric [TEXT 10:152] (1156,1456 95x24) fill=#0e1117 TEXT="92%" FONT=Manrope 700 17px/23 ls0
+          Metric label [TEXT 10:153] (1156,1485 95x11) fill=#636b78 TEXT="Attendance" FONT=Inter 400 8px/10 ls0
+        Dashboard chart [FRAME 10:154] (872,1526 410x94) fill=#ffffff r=3 stroke=#dee0e5/1
+          Chart title [TEXT 10:155] (884,1536 180x13) fill=#636b78 TEXT="Monthly overview" FONT=Inter 500 9px/11 ls0
+          Chart bar [RECTANGLE 10:156] (888,1598 17x14) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:157] (935,1589 17x23) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:158] (982,1580 17x32) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:159] (1029,1571 17x41) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:160] (1076,1598 17x14) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:161] (1123,1589 17x23) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:162] (1170,1580 17x32) fill=#a6bae5 r=2
+          Chart bar [RECTANGLE 10:163] (1217,1571 17x41) fill=#294ad4 r=2
+      Project number [TEXT 10:164] (762,1664 420x13) fill=#294ad4 TEXT="03 / DASHBOARD CONCEPT" FONT=Inter 700 11px/13 ls0
+      Project title [TEXT 10:165] (762,1698 500x32) fill=#0e1117 TEXT="Institute management" FONT=Manrope 700 23px/31 ls0
+      Project description [TEXT 10:166] (762,1743 530x48) fill=#636b78 TEXT="One dashboard for student and teacher records, exams and fee tracking." FONT=Inter 400 16px/24 ls0
+      Project meta [TEXT 10:167] (762,1828 500x13) fill=#0e1117 TEXT="PRODUCT THINKING   ·   DASHBOARD   ·   UX" FONT=Inter 600 9px/11 ls0
+      Project action [TEXT 10:168] (762,1863 300x16) fill=#294ad4 TEXT="Explore concept  ↗" FONT=Inter 600 13px/16 ls0
+    Work note [TEXT 10:169] (112,1934 1100x16) fill=#636b78 TEXT="These previews use sample data; they do not report client results." FONT=Inter 400 13px/16 ls0
+  03 / Intro statement [FRAME 10:62] (0,988 1440x410) fill=#0e1117
+    Intro label [TEXT 10:63] (112,1060 180x14) fill=#d1e875 TEXT="THE VALUE" FONT=Inter 700 10px/12 ls0
+    Intro statement [TEXT 10:64] (108,1108 800x148) fill=#ffffff TEXT="Less busywork.\nBetter digital products." FONT=Manrope 700 58px/79 ls0
+    Intro supporting [TEXT 10:65] (900,1158 390x92) fill=#bfc7d1 TEXT="I connect the right tools, workflows and interfaces so your business can operate with more clarity and less friction." FONT=Inter 400 16px/19 ls0
+  04 / Services [FRAME 10:66] (0,2068 1440x524) fill=#f9f9f7
+    Eyebrow [TEXT 10:67] (112,2138 600x14) fill=#294ad4 TEXT="WHAT I DO" FONT=Inter 700 10px/12 ls0
+    Services heading [TEXT 10:68] (108,2123 1000x57) fill=#0e1117 TEXT="What I can build for you" FONT=Manrope 700 42px/57 ls0
+    Services intro [TEXT 10:69] (112,2228 850x20) fill=#636b78 TEXT="The right solution starts with understanding the work — not choosing a tool." FONT=Inter 400 14px/17 ls0
+    Grid rule [RECTANGLE 10:70] (112,2210 1216x1) fill=#d6d9d9
+    Service number [TEXT 10:71] (112,2244 60x17) fill=#294ad4 TEXT="01" FONT=Inter 700 12px/15 ls0
+    Service title [TEXT 10:72] (220,2238 420x36) fill=#0e1117 TEXT="Automation & AI" FONT=Manrope 700 26px/36 ls0
+    Service description [TEXT 10:73] (700,2241 535x52) fill=#636b78 TEXT="Connect your CRM and other tools so enquiries are captured, routed and followed up without copying records by hand." FONT=Inter 400 17px/26 ls0
+    Service tags [TEXT 10:74] (220,2295 450x19) fill=#294ad4 TEXT="AI agents, workflow automation, API integrations, CRM" FONT=Inter 600 13px/19 ls0
+    Grid rule [RECTANGLE 10:75] (112,2362 1216x1) fill=#d6d9d9
+    Service number [TEXT 10:76] (112,2396 60x17) fill=#294ad4 TEXT="02" FONT=Inter 700 12px/15 ls0
+    Service title [TEXT 10:77] (220,2390 420x36) fill=#0e1117 TEXT="Web & app development" FONT=Manrope 700 26px/36 ls0
+    Service description [TEXT 10:78] (700,2393 535x52) fill=#636b78 TEXT="Build a website, app or dashboard for the way your customers or team actually work." FONT=Inter 400 17px/26 ls0
+    Service tags [TEXT 10:79] (220,2447 440x19) fill=#294ad4 TEXT="Business websites, web apps, mobile apps, dashboards" FONT=Inter 600 13px/19 ls0
+    Grid rule [RECTANGLE 10:80] (112,2514 1216x1) fill=#d6d9d9
+  06 / About & approach [FRAME 10:170] (0,2592 1440x485) fill=#f9f9f7
+    Eyebrow [TEXT 10:171] (112,2660 600x14) fill=#294ad4 TEXT="A LITTLE ABOUT ME" FONT=Inter 700 10px/12 ls0
+    About heading [TEXT 10:172] (108,2651 600x63) fill=#0e1117 TEXT="How I work" FONT=Manrope 700 46px/63 ls0
+    About body [TEXT 10:173] (720,2656 530x84) fill=#636b78 TEXT="I’m Hamza. I build automations, websites and apps. I start by asking where work gets stuck and what people are doing by hand." FONT=Inter 400 18px/28 ls0
+    About body 2 [TEXT 10:174] (720,2770 530x52) fill=#0e1117 TEXT="Then I map the steps, build a version to test and refine it based on what people find." FONT=Inter 500 17px/26 ls0
+    Grid rule [RECTANGLE 10:175] (112,2882 1216x1) fill=#d6d9d9
+    Process label [TEXT 10:176] (112,2912 280x13) fill=#294ad4 TEXT="FROM FIRST CHAT TO FIRST RELEASE" FONT=Inter 700 11px/13 ls0
+    Process number [TEXT 10:177] (112,2957 50x15) fill=#636b78 TEXT="01" FONT=Inter 700 11px/13 ls0
+    Process title [TEXT 10:178] (112,2989 240x27) fill=#0e1117 TEXT="Map the work" FONT=Manrope 700 20px/27 ls0
+    Process arrow [TEXT 10:179] (357,2992 30x22) fill=#294ad4 TEXT="→" FONT=Inter 500 16px/19 ls0
+    Process number [TEXT 10:180] (417,2957 50x15) fill=#636b78 TEXT="02" FONT=Inter 700 11px/13 ls0
+    Process title [TEXT 10:181] (417,2989 240x27) fill=#0e1117 TEXT="Agree on scope" FONT=Manrope 700 20px/27 ls0
+    Process arrow [TEXT 10:182] (662,2992 30x22) fill=#294ad4 TEXT="→" FONT=Inter 500 16px/19 ls0
+    Process number [TEXT 10:183] (722,2957 50x15) fill=#636b78 TEXT="03" FONT=Inter 700 11px/13 ls0
+    Process title [TEXT 10:184] (722,2989 240x27) fill=#0e1117 TEXT="Build and test" FONT=Manrope 700 20px/27 ls0
+    Process arrow [TEXT 10:185] (967,2992 30x22) fill=#294ad4 TEXT="→" FONT=Inter 500 16px/19 ls0
+    Process number [TEXT 10:186] (1027,2957 50x15) fill=#636b78 TEXT="04" FONT=Inter 700 11px/13 ls0
+    Process title [TEXT 10:187] (1027,2989 240x27) fill=#0e1117 TEXT="Refine" FONT=Manrope 700 20px/27 ls0
+  07 / Contact [FRAME 10:188] (0,3077 1440x490) fill=#0e1117
+    Contact eyebrow [TEXT 10:189] (112,3155 500x14) fill=#d1e875 TEXT="HAVE A PROJECT IN MIND?" FONT=Inter 700 10px/12 ls0
+    Contact headline [TEXT 10:190] (108,3143 660x130) fill=#ffffff TEXT="What would you\nlike to fix?" FONT=Manrope 700 55px/65 ls0
+    Contact intro [TEXT 10:191] (112,3297 650x26) fill=#b8c2d1 TEXT="Tell me what you do today and where you get stuck." FONT=Inter 400 17px/26 ls0
+    CTA / Start a conversation [FRAME 10:192] (112,3360 210x48) fill=#294ad4 r=3
+      CTA label [TEXT 10:193] (128,3375 162x16) fill=#ffffff TEXT="Email me" FONT=Inter 600 13px/16 ls0
+      CTA arrow [TEXT 10:194] (295,3373 16x22) fill=#ffffff TEXT="↗" FONT=Inter 700 16px/19 ls0
+    Email label [TEXT 10:195] (840,3297 200x14) fill=#a6b0c2 TEXT="EMAIL" FONT=Inter 700 10px/12 ls0
+    Email address [TEXT 10:196] (840,3327 490x25) fill=#ffffff TEXT="hamzausmanqureshi0@gmail.com" FONT=Inter 500 18px/22 ls0
+    Grid rule [RECTANGLE 10:197] (112,3463 1216x1) fill=#404754
+    Footer brand [TEXT 10:198] (112,3493 240x17) fill=#ffffff TEXT="HAMZA USMAN" FONT=Inter 700 12px/15 ls0
+    Footer descriptor [TEXT 10:199] (112,3518 450x13) fill=#a6b0c2 TEXT="AUTOMATION  /  WEB & APP DEVELOPMENT" FONT=Inter 500 9px/11 ls0
+    Footer copyright [TEXT 10:200] (1110,3503 220x14) fill=#a6b0c2 TEXT="© 2026 Hamza Usman" FONT=Inter 500 10px/12 ls0
