@@ -10,7 +10,12 @@ import {
   whatsappNumber,
 } from "@/lib/site";
 import ContactForm from "./ContactForm";
-import { ArrowUpRight, WhatsAppIcon } from "./Icons";
+import {
+  ArrowUpRight,
+  GitHubIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+} from "./Icons";
 
 const waHref = whatsappLink(
   defaultWhatsappMessage,
@@ -157,6 +162,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 aria-label="Hamza Usman on LinkedIn"
               >
+                <LinkedInIcon size={13} />
                 LinkedIn
               </a>
             ) : null}
@@ -167,6 +173,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 aria-label="Hamza Usman on GitHub"
               >
+                <GitHubIcon size={13} />
                 GitHub
               </a>
             ) : null}
