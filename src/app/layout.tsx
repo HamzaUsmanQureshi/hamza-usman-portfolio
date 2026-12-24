@@ -180,8 +180,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={personSchema} />
         <JsonLd data={professionalServiceSchema} />
         <JsonLd data={faqPageSchema} />
-        {/* Vercel Web Analytics is served by Vercel at /_vercel/insights. */}
-        {process.env.VERCEL === "1" ? <Analytics /> : null}
+        <Analytics />
       </body>
     </html>
   );
