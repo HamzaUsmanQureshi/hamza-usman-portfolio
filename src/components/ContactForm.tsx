@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { email, formEndpoint, mailtoLink, web3formsKey } from "@/lib/site";
+import { email, formEndpoint, web3formsKey } from "@/lib/site";
 import { ArrowUpRight } from "./Icons";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -22,19 +22,11 @@ export default function ContactForm() {
     const contact = String(data.get("contact") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
 
-    // No form endpoint configured yet: fall back to opening the visitor's
-    // email app with the message pre-filled so no enquiry is lost.
     if (!formEndpoint) {
-      const body = `Hi Hamza,\n\n${message}\n\n— ${name}\n${contact}`;
-      window.location.href = mailtoLink(
-        `Project enquiry — ${name || "Website enquiry"}`,
-        body,
-      );
-      setStatus("sent");
+      setStatus("error");
       setStatusMessage(
-        `Your email app should open with your message ready to send. If it does not, email ${email} directly.`,
+        `The form is not connected yet. Please email ${email} or use WhatsApp instead.`,
       );
-      form.reset();
       return;
     }
 
@@ -71,9 +63,7 @@ export default function ContactForm() {
       }
 
       setStatus("sent");
-      setStatusMessage(
-        "Thanks — your message has been sent. I usually reply within 24 hours.",
-      );
+      setStatusMessage("");
       form.reset();
     } catch {
       setStatus("error");
@@ -126,9 +116,17 @@ export default function ContactForm() {
         type="submit"
         disabled={status === "sending"}
       >
-        {status === "sending" ? "Sending…" : "Send message"}
+        <span aria-live="polite">
+          {status === "sending"
+            ? "Sending…"
+            : status === "sent"
+              ? "Message sent — I will reply within 24 hours"
+              : "Send message"}
+        </span>
         <ArrowUpRight />
       </button>
+
+      <p className="contact-form__helper">I usually reply within 24 hours.</p>
 
       <p
         className={`contact-form__status${

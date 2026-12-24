@@ -21,6 +21,15 @@ export const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").re
 /** [REPLACE: city, Pakistan] e.g. Lahore, Pakistan */
 export const location = process.env.NEXT_PUBLIC_LOCATION?.trim() ?? "";
 
+/**
+ * City used in structured data (`addressLocality`). Set NEXT_PUBLIC_CITY for
+ * an explicit value, otherwise the first part of NEXT_PUBLIC_LOCATION is used.
+ */
+export const city =
+  process.env.NEXT_PUBLIC_CITY?.trim() ||
+  location.split(",")[0]?.trim() ||
+  "";
+
 /** [REPLACE: url] LinkedIn profile URL. Leave empty to omit the link. */
 export const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ?? "";
 
@@ -29,10 +38,18 @@ export const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL?.trim() ?? "";
 
 /**
  * [REPLACE: form endpoint ID]
+ * Accepts either a bare Formspree form ID (e.g. `abcdwxyz`) or a full URL:
  * Formspree: https://formspree.io/f/YOUR_ID
  * Web3Forms: https://api.web3forms.com/submit (also set NEXT_PUBLIC_WEB3FORMS_KEY)
  */
-export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() ?? "";
+const rawFormEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() ?? "";
+export const formEndpoint = !rawFormEndpoint
+  ? ""
+  : /^https?:\/\//i.test(rawFormEndpoint)
+    ? rawFormEndpoint
+    : `https://formspree.io/f/${rawFormEndpoint
+        .replace(/^\/+|\/+$/g, "")
+        .replace(/^f\//, "")}`;
 export const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
 
 /** Pre-filled WhatsApp message used by the main WhatsApp CTAs. */

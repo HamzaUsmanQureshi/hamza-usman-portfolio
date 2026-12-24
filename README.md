@@ -51,13 +51,14 @@ All placeholder values live in `src/lib/site.ts` and are read from environment v
 | --- | --- | --- |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Yes | `[REPLACE: WhatsApp number, digits only]` e.g. `923001234567`. Used by the header, services and contact WhatsApp CTAs with the pre-filled message. Until set, those links fall back to `#contact` / email. |
 | `NEXT_PUBLIC_SITE_URL` | Yes | `[REPLACE: custom domain]` e.g. `https://hamzausman.dev`. Drives canonical URL, Open Graph/Twitter URLs, JSON-LD, `robots.txt` and `sitemap.xml`. When set to a custom domain, requests to `hamza-usman-portfolio.vercel.app` are 301-redirected to it. |
-| `NEXT_PUBLIC_FORM_ENDPOINT` | Yes | `[REPLACE: form endpoint ID]` Formspree (`https://formspree.io/f/YOUR_ID`) or Web3Forms (`https://api.web3forms.com/submit`). |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Yes | `[REPLACE: form endpoint ID / URL]` Accepts a bare Formspree form ID (e.g. `abcdwxyz`, posted to `https://formspree.io/f/abcdwxyz`) or a full Formspree/Web3Forms URL. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Only for Web3Forms | Web3Forms access key. Also sent automatically from the form when the endpoint contains `web3forms`. |
-| `NEXT_PUBLIC_LOCATION` | Yes | `[REPLACE: city, Pakistan]` e.g. `Lahore, Pakistan`. Shown in contact details, footer and JSON-LD address. |
+| `NEXT_PUBLIC_LOCATION` | Yes | `[REPLACE: city, Pakistan]` e.g. `Lahore, Pakistan`. Shown in contact details and footer. |
+| `NEXT_PUBLIC_CITY` | Optional | City only, e.g. `Lahore`, used as `addressLocality` with `addressCountry: "PK"` in JSON-LD. Defaults to the first part of `NEXT_PUBLIC_LOCATION`. |
 | `NEXT_PUBLIC_LINKEDIN_URL` | Optional | `[REPLACE: LinkedIn profile URL]`. Omitted everywhere while empty. |
 | `NEXT_PUBLIC_GITHUB_URL` | Optional | `[REPLACE: GitHub profile URL]`. Omitted everywhere while empty. |
 
-Until the form endpoint is set, the form falls back to opening the visitor's email app with the message pre-filled, so no enquiry is silently lost. Set the endpoint to use AJAX submission with an inline success/error state.
+The form posts to Formspree with `Accept: application/json`, shows an inline success label on the button (`Message sent — I will reply within 24 hours`) and resets the fields. On failure it shows an inline error and keeps everything the visitor typed. Until the endpoint is set, submitting shows an inline configuration error asking the visitor to use email or WhatsApp.
 
 Also confirm before publishing:
 
@@ -96,7 +97,7 @@ src/
     Why.tsx
     Faq.tsx
     Contact.tsx        dark contact section + details + footer
-    ContactForm.tsx    client form (Formspree/Web3Forms or mailto fallback)
+    ContactForm.tsx    client form (Formspree/Web3Forms POST with inline states)
     Icons.tsx          inline SVG icons
   lib/
     site.ts            central config + env-driven placeholders + link helpers
@@ -114,6 +115,6 @@ figma/                 reference files exported from the Figma document (design 
 - **Mobile header** — sticky; navigation becomes a horizontally scrollable row; WhatsApp shows icon + label; buttons are thumb-reachable (≥44 px touch targets).
 - **Hero dashboard** — one short orchestrated load sequence, disabled under `prefers-reduced-motion`.
 - **FAQ** — native `<details>/<summary>` accordion (works without JavaScript).
-- **Form** — client-side submit to Formspree/Web3Forms with a polite status message, honeypot field, and mailto fallback when no endpoint is configured.
+- **Form** — client-side POST to Formspree/Web3Forms (`Accept: application/json`), success state on the button, error state that keeps the typed message, honeypot field.
 - **Quality floor** — skip-to-content link, visible keyboard focus rings, aria-labels on icon-only links, AA colour contrast, reduced-motion support, no horizontal scroll from 320 px up.
 - **Security headers** — CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS in `next.config.ts`; CSP allows the form providers and Vercel Analytics.

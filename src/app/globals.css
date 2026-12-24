@@ -1273,6 +1273,18 @@ main:focus {
 
 .contact-form__submit {
   align-self: flex-start;
+  height: auto;
+  min-height: 48px;
+  padding-block: 10px;
+  line-height: 18px;
+  text-align: left;
+  white-space: normal;
+}
+
+.contact-form__helper {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted);
 }
 
 .contact-form__status {
