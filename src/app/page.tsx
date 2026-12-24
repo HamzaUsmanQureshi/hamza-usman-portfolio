@@ -1,8 +1,11 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import TrustStrip from "@/components/TrustStrip";
 import Work from "@/components/Work";
 import Services from "@/components/Services";
-import About from "@/components/About";
+import Process from "@/components/Process";
+import Why from "@/components/Why";
+import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -15,9 +18,12 @@ export default function Home() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <TrustStrip />
         <Work />
         <Services />
-        <About />
+        <Process />
+        <Why />
+        <Faq />
       </main>
       <Contact />
     </>

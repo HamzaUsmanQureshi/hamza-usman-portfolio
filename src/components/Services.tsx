@@ -1,19 +1,6 @@
-const services = [
-  {
-    num: "01",
-    title: "Automation & AI",
-    description:
-      "Connect your CRM and other tools so enquiries are captured, routed and followed up without copying records by hand.",
-    tags: "AI agents, workflow automation, API integrations, CRM",
-  },
-  {
-    num: "02",
-    title: "Web & app development",
-    description:
-      "Build a website, app or dashboard for the way your customers or team actually work.",
-    tags: "Business websites, web apps, mobile apps, dashboards",
-  },
-];
+import { services } from "@/lib/content";
+import { whatsappLink, whatsappNumber } from "@/lib/site";
+import { ArrowUpRight, WhatsAppIcon } from "./Icons";
 
 export default function Services() {
   return (
@@ -31,9 +18,32 @@ export default function Services() {
                 <h3 className="service__title">{service.title}</h3>
                 <p className="service__tags">{service.tags}</p>
               </div>
-              <p className="service__desc">{service.description}</p>
+              <div className="service__desc">
+                <p>{service.description}</p>
+              </div>
             </article>
           ))}
+        </div>
+
+        <div className="services__cta">
+          <p className="services__cta-text">
+            Not sure which one fits?{" "}
+            <a
+              className="text-link"
+              href={whatsappLink()}
+              {...(whatsappNumber
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              <WhatsAppIcon size={16} />
+              Send a WhatsApp message
+              <ArrowUpRight />
+            </a>
+          </p>
+          <a className="btn btn--sm" href="#contact">
+            Start a project
+            <ArrowUpRight />
+          </a>
         </div>
       </div>
     </section>

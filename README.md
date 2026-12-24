@@ -1,14 +1,17 @@
 # Hamza Usman — Portfolio
 
-Personal portfolio website for Hamza Usman (automation, websites and apps), built from the Figma design **“Personal Digital Solutions Portfolio”** using the latest Next.js (App Router, TypeScript).
+Single-page portfolio for **Hamza Usman — Automation & Web App Developer** (Pakistan, working worldwide), built with Next.js 16 (App Router, TypeScript) and hand-written CSS.
+
+The page is designed to convert visitors into enquiries while staying fully SEO-friendly: one clear H1, section H2s, structured data, a designed social share image, `robots.txt`, `sitemap.xml`, a web manifest and Vercel Web Analytics.
 
 ## Tech stack
 
-- [Next.js 16.5.3](https://nextjs.org) (App Router, Turbopack, typed routes)
+- Next.js 16.5.3 (App Router, Turbopack, typed routes)
 - React 19.3
 - TypeScript
 - Hand-written CSS (`src/app/globals.css`) — no UI framework
 - `next/font` for Manrope (headings) and Inter (body)
+- `@vercel/analytics` for privacy-friendly page-view analytics on Vercel
 
 ## Run locally
 
@@ -27,48 +30,90 @@ npm run lint    # ESLint
 
 ## Page sections
 
-1. **Header** — “HU.” wordmark, descriptor, anchor navigation (Work / Services / About), availability badge and “Let’s talk” CTA.
-2. **Hero** — headline, description, “See project examples” CTA and a sample “Lead management” dashboard preview (Flow / Operations).
-3. **Selected work** (`#work`) — three concept cards:
-   - 01 / Lead workflow automation (process diagram: Capture → Qualify → Route → Follow up)
-   - 02 / Commerce website (Form / Goods storefront preview)
-   - 03 / Institute management (Campus dashboard preview)
-4. **Services** (`#services`) — Automation & AI, and Web & app development.
-5. **About & approach** (`#about`) — short introduction and the 4-step process (Map → Scope → Build & test → Refine).
-6. **Contact + footer** (`#contact`) — “What would you like to fix?”, email CTA and footer.
+1. **Header** — “HU.” mark, name and descriptor, nav (Work, Services, Process, FAQ, About), availability badge, WhatsApp link (icon + label on mobile) and “Start a project” → `#contact`.
+2. **Hero** — H1, description, “Start a project” / “See project demos” CTAs and the sample “Lead management” dashboard (`LIVE DEMO / SAMPLE DATA`).
+3. **Trust strip** — Clear fixed quotes · Weekly progress updates · You own the code · Replies within 24 hours.
+4. **Projects** (`#work`) — three demo builds with real screenshots, a “Build this for my business” email CTA on each card, and one honest note.
+   - 01 / Lead workflow automation
+   - 02 / Commerce website
+   - 03 / Institute management
+5. **Services** (`#services`) — Automation & AI agents; Websites & e-commerce; Web apps & dashboards; Integrations & clean-ups, plus “Not sure which one fits? → Send a WhatsApp message” and a “Start a project” CTA.
+6. **Process** (`#process`) — “From first chat to first release” / “How I work”: Map the work → Agree on scope → Build and test → Refine & hand over.
+7. **Why work with me** (`#about`) — five commitments.
+8. **FAQ** (`#faq`) — six questions and answers (mirrored in FAQPage JSON-LD).
+9. **Contact + footer** (`#contact`) — dark section with WhatsApp + Email buttons, a short form, contact details row, response promise and footer links.
 
-All previews use sample data only.
+## Environment variables (placeholders to fill before publishing)
+
+All placeholder values live in `src/lib/site.ts` and are read from environment variables. Set them in **Vercel → Project → Settings → Environment Variables** (and `.env.local` for local testing), then redeploy.
+
+| Variable | Required | Example / notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Yes | `[REPLACE: WhatsApp number, digits only]` e.g. `923001234567`. Used by the header, services and contact WhatsApp CTAs with the pre-filled message. Until set, those links fall back to `#contact` / email. |
+| `NEXT_PUBLIC_SITE_URL` | Yes | `[REPLACE: custom domain]` e.g. `https://hamzausman.dev`. Drives canonical URL, Open Graph/Twitter URLs, JSON-LD, `robots.txt` and `sitemap.xml`. When set to a custom domain, requests to `hamza-usman-portfolio.vercel.app` are 301-redirected to it. |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Yes | `[REPLACE: form endpoint ID]` Formspree (`https://formspree.io/f/YOUR_ID`) or Web3Forms (`https://api.web3forms.com/submit`). |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Only for Web3Forms | Web3Forms access key. Also sent automatically from the form when the endpoint contains `web3forms`. |
+| `NEXT_PUBLIC_LOCATION` | Yes | `[REPLACE: city, Pakistan]` e.g. `Lahore, Pakistan`. Shown in contact details, footer and JSON-LD address. |
+| `NEXT_PUBLIC_LINKEDIN_URL` | Optional | `[REPLACE: LinkedIn profile URL]`. Omitted everywhere while empty. |
+| `NEXT_PUBLIC_GITHUB_URL` | Optional | `[REPLACE: GitHub profile URL]`. Omitted everywhere while empty. |
+
+Until the form endpoint is set, the form falls back to opening the visitor's email app with the message pre-filled, so no enquiry is silently lost. Set the endpoint to use AJAX submission with an inline success/error state.
+
+Also confirm before publishing:
+
+- FAQ timeline (“about a week”, “2–4 weeks”) in `src/lib/content.ts` (`faqItems`) — adjust if needed.
+- Response promise (“within 24 hours”) and trust-strip commitments in `src/lib/content.ts`.
+- Connect the custom domain in Vercel and enable **Web Analytics** for the project (analytics script is only rendered on Vercel).
+
+## SEO checklist
+
+- Title (55 chars) and meta description (139 chars) in `src/lib/site.ts`.
+- Canonical, Open Graph and Twitter (`summary_large_image`) metadata using `/og.png` (1200×630) in `src/app/layout.tsx`.
+- Three JSON-LD blocks: `Person`, `ProfessionalService` (with `hasOfferCatalog` for the four services) and `FAQPage`.
+- `src/app/robots.ts` → `/robots.txt`; `src/app/sitemap.ts` → `/sitemap.xml`.
+- `public/manifest.json`, `public/apple-touch-icon.png` (180×180) and SVG favicon (`src/app/icon.svg`).
+- One H1 (hero), one H2 per major section, H3 for cards/FAQ items.
+- Below-the-fold demo screenshots use `next/image` (lazy-loaded by default) with descriptive alt text.
 
 ## Project structure
 
 ```
 src/
   app/
-    globals.css        all styles, responsive rules and reduced-motion handling
+    globals.css        all styles, responsive rules, focus and reduced-motion handling
     icon.svg           favicon
-    layout.tsx         fonts, metadata, root layout
+    layout.tsx         fonts, SEO metadata, JSON-LD, analytics
     page.tsx           page composition
+    robots.ts          /robots.txt
+    sitemap.ts         /sitemap.xml
   components/
-    Header.tsx
-    Hero.tsx
-    Work.tsx
-    Services.tsx
-    About.tsx
-    Contact.tsx
-    ConceptLink.tsx    "Explore concept" button + accessible concept brief dialog
-    Icons.tsx          inline SVG arrows and close icon
+    Header.tsx         nav, availability, WhatsApp link, CTA
+    Hero.tsx           H1, CTAs, sample lead dashboard
+    TrustStrip.tsx
+    Work.tsx           three demo cards + note
+    Services.tsx       four services + WhatsApp CTA row
+    Process.tsx
+    Why.tsx
+    Faq.tsx
+    Contact.tsx        dark contact section + details + footer
+    ContactForm.tsx    client form (Formspree/Web3Forms or mailto fallback)
+    Icons.tsx          inline SVG icons
+  lib/
+    site.ts            central config + env-driven placeholders + link helpers
+    content.ts         services, projects, process, FAQs and other copy (also used by JSON-LD)
+public/
+  og.png               1200×630 social share image
+  apple-touch-icon.png 180×180
+  manifest.json
+  demos/               real screenshots of the three demo builds
 figma/                 reference files exported from the Figma document (design source)
 ```
 
-## Interaction notes
+## Interaction & accessibility notes
 
-- **Hero dashboard** — one short, orchestrated load sequence: the three metric tiles and three activity rows of the sample Lead management card settle into place. The rest of the page is still.
-- **Explore concept** — opens a modal brief for that concept (what it covers, what it would be built with) with a prefilled email link. Closes with Escape, the close button, or a click outside; focus returns to the trigger.
-- **Navigation** — the header links and hero CTA scroll to the matching section; “Let’s talk”, “Email me” and the email address open the visitor’s mail app.
-- **Quality floor** — skip-to-content link, visible keyboard focus rings, native dialog semantics, and `prefers-reduced-motion` support (the dashboard boot and dialog transitions are disabled).
-
-## Notes
-
-- Desktop layout matches the 1440 px Figma frame (container 1220 px, 110 px side margins).
-- Smaller screens are adapted with sensible breakpoints (stacked hero and cards, vertical workflow, wrapped header nav, 2×2 / single-column process steps).
-- The page is fully static. Content, navigation and email links work without JavaScript; only the concept brief buttons need it.
+- **Mobile header** — sticky; navigation becomes a horizontally scrollable row; WhatsApp shows icon + label; buttons are thumb-reachable (≥44 px touch targets).
+- **Hero dashboard** — one short orchestrated load sequence, disabled under `prefers-reduced-motion`.
+- **FAQ** — native `<details>/<summary>` accordion (works without JavaScript).
+- **Form** — client-side submit to Formspree/Web3Forms with a polite status message, honeypot field, and mailto fallback when no endpoint is configured.
+- **Quality floor** — skip-to-content link, visible keyboard focus rings, aria-labels on icon-only links, AA colour contrast, reduced-motion support, no horizontal scroll from 320 px up.
+- **Security headers** — CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS in `next.config.ts`; CSP allows the form providers and Vercel Analytics.

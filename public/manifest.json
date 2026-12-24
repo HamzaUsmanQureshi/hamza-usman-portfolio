@@ -1,0 +1,21 @@
+{
+  "name": "Hamza Usman — Automation & Web App Developer",
+  "short_name": "Hamza Usman",
+  "description": "I help businesses automate enquiries, follow-ups and records, and build fast websites, web apps and dashboards.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9f7",
+  "theme_color": "#f9f9f7",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

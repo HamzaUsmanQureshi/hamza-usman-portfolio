@@ -20,17 +20,20 @@ export default function Hero() {
           <div className="hero__copy">
             <p className="eyebrow">HAMZA USMAN / INDEPENDENT DEVELOPER</p>
             <h1 id="hero-title">
-              I automate workflows
-              <br /> and build web apps.
+              Automation, websites and web apps that win you customers.
             </h1>
             <p className="hero__desc">
-              I build tools for tasks like routing new enquiries, sending
-              follow-ups and managing records. I also design and develop
-              websites.
+              I build tools that capture every enquiry, send follow-ups on time
+              and keep your records clean — plus the websites and dashboards
+              your business actually needs.
             </p>
             <div className="hero__cta">
-              <a className="btn btn--md" href="#work">
-                See project examples
+              <a className="btn btn--md" href="#contact">
+                Start a project
+                <ArrowUpRight />
+              </a>
+              <a className="btn btn--md btn--ghost" href="#work">
+                See project demos
                 <ArrowUpRight />
               </a>
             </div>
@@ -41,7 +44,7 @@ export default function Hero() {
               <div
                 className="automation-card"
                 role="img"
-                aria-label="Preview of a lead management dashboard built for Flow Operations, showing 128 new leads, 42 qualified and a 96 percent response rate, with recent website enquiries, qualified leads and follow-ups."
+                aria-label="Live demo of a lead management dashboard for Flow Operations showing 128 new leads, 42 qualified and a 96 percent response rate, with recent website enquiries, qualified leads and follow-ups. Sample data."
               >
                 <div className="chrome">
                   <span className="chrome__dot chrome__dot--red" />
@@ -54,7 +57,7 @@ export default function Hero() {
                   <p className="automation-card__brand">FLOW / OPERATIONS</p>
                   <p className="automation-card__title">Lead management</p>
                   <p className="automation-card__subtitle">
-                    Example dashboard · Sample data
+                    LIVE DEMO / SAMPLE DATA
                   </p>
 
                   <div className="automation-card__metrics">
@@ -82,13 +85,12 @@ export default function Hero() {
                 </div>
               </div>
               <figcaption className="hero__caption">
-                LEAD MANAGEMENT / INTERFACE CONCEPT
+                A demo of the lead workflows I build — your version would use
+                your real data.
               </figcaption>
             </figure>
           </div>
         </div>
-
-        <hr className="hero__rule" />
       </div>
     </section>
   );
