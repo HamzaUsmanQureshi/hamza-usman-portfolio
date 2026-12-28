@@ -4,28 +4,24 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="process-section"
+      className="section"
       aria-labelledby="process-title"
     >
       <div className="container">
-        <p className="process__label" data-reveal>
-          FROM FIRST CHAT TO FIRST RELEASE
-        </p>
-        <h2 id="process-title" className="process__title" data-reveal>
-          How I work
-        </h2>
+        <div className="sec-head reveal">
+          <p className="eyebrow">From first chat to first release</p>
+          <h2 id="process-title">How I work</h2>
+        </div>
 
-        <ol className="process" data-reveal-group>
+        <div className="steps">
           {processSteps.map((step) => (
-            <li className="step" key={step.num} data-reveal>
-              <span className="step__num">{step.num}</span>
-              <div className="step__head">
-                <h3 className="step__title">{step.title}</h3>
-              </div>
-              <p className="step__desc">{step.description}</p>
-            </li>
+            <div className="step reveal" key={step.num}>
+              <span className="step-n">{step.num}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );

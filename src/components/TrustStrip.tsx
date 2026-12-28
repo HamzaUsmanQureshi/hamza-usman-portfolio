@@ -1,5 +1,4 @@
 import { trustPoints } from "@/lib/content";
-import { CheckCircleIcon } from "./Icons";
 
 /**
  * Trust strip — the commitments below are editable in src/lib/content.ts
@@ -7,17 +6,30 @@ import { CheckCircleIcon } from "./Icons";
  */
 export default function TrustStrip() {
   return (
-    <section className="trust-strip" aria-label="Working commitments">
-      <div className="container">
-        <ul className="trust-strip__list" data-reveal-group>
-          {trustPoints.map((point) => (
-            <li className="trust-strip__item" key={point} data-reveal>
-              <CheckCircleIcon className="trust-strip__icon" size={18} />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
+    <div className="chips">
+      <div
+        className="container chips-in"
+        role="list"
+        aria-label="Working commitments"
+      >
+        {trustPoints.map((point) => (
+          <span className="chip" role="listitem" key={point}>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1BAE5C"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8.5 12.5l2.5 2.5 4.5-5" />
+            </svg>
+            {point}
+          </span>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }

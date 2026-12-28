@@ -2,18 +2,32 @@
 
 import { useState, type FormEvent } from "react";
 import { email, formEndpoint, web3formsKey } from "@/lib/site";
-import { ArrowUpRight, CheckCircleIcon } from "./Icons";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+const submitArrow = (
+  <svg
+    className="arr"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M7 17L17 7M9 7h8v8" />
+  </svg>
+);
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
-  const [statusMessage, setStatusMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   function clearStatusOnEdit() {
     if (status === "sent" || status === "error") {
       setStatus("idle");
-      setStatusMessage("");
+      setErrorMessage("");
     }
   }
 
@@ -31,14 +45,14 @@ export default function ContactForm() {
 
     if (!formEndpoint) {
       setStatus("error");
-      setStatusMessage(
+      setErrorMessage(
         `The form is not connected yet. Please email ${email} or use WhatsApp instead.`,
       );
       return;
     }
 
     setStatus("sending");
-    setStatusMessage("");
+    setErrorMessage("");
 
     try {
       const payload: Record<string, string> = {
@@ -86,22 +100,50 @@ export default function ContactForm() {
       }
 
       setStatus("sent");
-      setStatusMessage("");
+      setErrorMessage("");
       form.reset();
     } catch {
       setStatus("error");
-      setStatusMessage(
-        `Something went wrong. Please email ${email} or use WhatsApp instead.`,
+      setErrorMessage(
+        "Something went wrong. Please WhatsApp me instead — it reaches me faster.",
       );
     }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} onInput={clearStatusOnEdit}>
+    <form
+      className="form-card reveal"
+      id="contactForm"
+      onSubmit={handleSubmit}
+      onInput={clearStatusOnEdit}
+    >
+      <h3>Send a message</h3>
+
+      {status === "sent" ? (
+        <div className="form-ok" id="formOk" role="status" aria-live="polite">
+          Thank you — your message is on its way. I will reply within 24 hours.
+        </div>
+      ) : null}
+
+      {status === "error" ? (
+        <div className="form-err" id="formErr" role="alert" aria-live="assertive">
+          {errorMessage}
+        </div>
+      ) : null}
+
+      <input
+        type="text"
+        name="_honey"
+        className="hp"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
       <div className="field">
-        <label htmlFor="cf-name">Your name</label>
+        <label htmlFor="f-name">Your name</label>
         <input
-          id="cf-name"
+          id="f-name"
           name="name"
           type="text"
           autoComplete="name"
@@ -110,9 +152,9 @@ export default function ContactForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="cf-contact">Email or WhatsApp number</label>
+        <label htmlFor="f-contact">Email or WhatsApp number</label>
         <input
-          id="cf-contact"
+          id="f-contact"
           name="contact"
           type="text"
           autoComplete="email"
@@ -121,50 +163,26 @@ export default function ContactForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="cf-message">What do you need?</label>
-        <textarea id="cf-message" name="message" rows={4} required />
+        <label htmlFor="f-msg">What do you need?</label>
+        <textarea
+          id="f-msg"
+          name="message"
+          required
+          placeholder="e.g. We lose enquiries that come on WhatsApp…"
+        />
       </div>
 
-      <input
-        className="contact-form__hp"
-        type="text"
-        name="_honey"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-      />
-
       <button
-        className="btn btn--auto contact-form__submit"
+        className="btn btn-primary"
         type="submit"
+        id="formBtn"
         disabled={status === "sending"}
       >
-        <span>{status === "sending" ? "Sending…" : "Send message"}</span>
-        <ArrowUpRight />
+        {status === "sending" ? "Sending…" : "Send message"}
+        {submitArrow}
       </button>
 
-      <p className="contact-form__helper">I usually reply within 24 hours.</p>
-
-      {status === "sent" ? (
-        <p
-          className="contact-form__status contact-form__status--success"
-          role="status"
-          aria-live="polite"
-        >
-          <CheckCircleIcon size={16} />
-          <span>Message sent — I will reply within 24 hours</span>
-        </p>
-      ) : null}
-
-      {status === "error" ? (
-        <p
-          className="contact-form__status contact-form__status--error"
-          role="alert"
-          aria-live="assertive"
-        >
-          <span>{statusMessage}</span>
-        </p>
-      ) : null}
+      <p className="form-fine">I usually reply within 24 hours.</p>
     </form>
   );
 }

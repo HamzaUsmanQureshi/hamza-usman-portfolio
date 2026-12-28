@@ -78,6 +78,9 @@ export function whatsappLink(
 /** Pretty-printed international number for visible text. */
 export function formatWhatsappNumber(digits: string) {
   if (!digits) return "";
+  if (digits.length === 12) {
+    return `+${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`;
+  }
   return `+${digits}`;
 }
 

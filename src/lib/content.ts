@@ -19,7 +19,7 @@ export const trustPoints = [
 export const projects = [
   {
     id: "lead-workflow",
-    num: "01 / AUTOMATION DEMO",
+    num: "01 / Automation demo",
     title: "Lead workflow automation",
     description:
       "Never lose an enquiry again. Enquiries from your form, inbox or WhatsApp are captured, qualified, routed to the right person and followed up automatically.",
@@ -29,12 +29,12 @@ export const projects = [
       src: "/demos/lead-workflow-automation.png",
       width: 1400,
       height: 778,
-      alt: "Lead workflow automation dashboard demo — capture, qualify, route, follow up",
+      alt: "Lead workflow automation demo — enquiries captured, qualified, routed and followed up",
     },
   },
   {
     id: "commerce",
-    num: "02 / STOREFRONT DEMO",
+    num: "02 / Storefront demo",
     title: "Commerce website",
     description:
       "An online store that makes ordering easy: a clean catalogue, product pages that answer real questions, and a checkout with no extra steps — so more visitors become orders.",
@@ -44,12 +44,12 @@ export const projects = [
       src: "/demos/commerce-website.png",
       width: 1112,
       height: 560,
-      alt: "Commerce website demo — Form Goods storefront with a clean catalogue and product tiles",
+      alt: "Commerce website demo — catalogue, product pages and simple checkout",
     },
   },
   {
     id: "institute",
-    num: "03 / DASHBOARD DEMO",
+    num: "03 / Dashboard demo",
     title: "Institute management",
     description:
       "Run your school or institute from one dashboard: student and teacher records, attendance, exams and fee tracking — searchable, backed up, role-based.",
@@ -59,7 +59,7 @@ export const projects = [
       src: "/demos/institute-management.png",
       width: 1112,
       height: 560,
-      alt: "Institute management dashboard demo — student and teacher records, attendance, exams and fees",
+      alt: "Institute management dashboard demo — students, teachers, attendance and fees",
     },
   },
 ] as const;
@@ -68,28 +68,28 @@ export const services = [
   {
     num: "01",
     title: "Automation & AI agents",
-    tags: "AI agents, workflow automation, API integrations, CRM",
+    tags: "AI agents, Workflow automation, API integrations, CRM",
     description:
       "Connect the tools you already use so enquiries are captured, routed and followed up without manual work.",
   },
   {
     num: "02",
     title: "Websites & e-commerce",
-    tags: "Business websites, online stores, landing pages",
+    tags: "Business websites, Online stores, Landing pages",
     description:
       "Fast, mobile-first websites designed to turn visitors into enquiries — not just to look good.",
   },
   {
     num: "03",
     title: "Web apps & dashboards",
-    tags: "Internal tools, admin dashboards, mobile apps",
+    tags: "Internal tools, Admin dashboards, Mobile apps",
     description:
       "Custom systems for records, attendance, exams, fees, bookings and reports — searchable, role-based and backed up.",
   },
   {
     num: "04",
     title: "Integrations & clean-ups",
-    tags: "API integrations, Sheets/CRM sync, data clean-up",
+    tags: "API integrations, Sheets/CRM sync, Data clean-up",
     description:
       "Already have tools that do not talk to each other? I connect them and remove the copy-paste work.",
   },

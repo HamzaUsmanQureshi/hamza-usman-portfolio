@@ -3,55 +3,44 @@
 import { useEffect } from "react";
 
 /**
- * Progressive scroll-reveal: adds `.reveal-ready` to the document, then reveals
- * `[data-reveal]` elements once via IntersectionObserver. CSS handles the
- * 500ms fade + 16px rise and 60ms stagger; reduced-motion users see everything
- * immediately and no-JS visitors never get hidden content.
+ * Progressive scroll-reveal: content is visible by default; the inline `.js`
+ * class gates the 14px rise + fade. Elements reveal once when 12% visible and
+ * are then unobserved. Reduced-motion users and no-JS visitors see everything
+ * immediately.
  */
 export default function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]"),
-    );
+    root.classList.add("js");
 
-    elements.forEach((el) => {
-      const group = el.closest<HTMLElement>("[data-reveal-group]");
-      if (!group) return;
-      const members = Array.from(
-        group.querySelectorAll<HTMLElement>("[data-reveal]"),
-      );
-      const index = members.indexOf(el);
-      if (index > 0) el.style.setProperty("--reveal-i", String(index));
-    });
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>(".reveal"),
+    );
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (reducedMotion || !("IntersectionObserver" in window)) {
-      elements.forEach((el) => el.classList.add("is-visible"));
+      elements.forEach((el) => el.classList.add("in"));
       return;
     }
-
-    root.classList.add("reveal-ready");
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add("in");
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
 
     elements.forEach((el) => observer.observe(el));
 
     return () => {
       observer.disconnect();
-      root.classList.remove("reveal-ready");
     };
   }, []);
 
