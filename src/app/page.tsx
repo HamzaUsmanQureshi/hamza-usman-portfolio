@@ -7,6 +7,7 @@ import Process from "@/components/Process";
 import Why from "@/components/Why";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
         <Faq />
       </main>
       <Contact />
+      <ScrollReveal />
     </>
   );
 }

@@ -10,7 +10,7 @@ The page is designed to convert visitors into enquiries while staying fully SEO-
 - React 19.3
 - TypeScript
 - Hand-written CSS (`src/app/globals.css`) — no UI framework
-- `next/font` for Manrope (headings) and Inter (body)
+- `next/font` for Space Grotesk (headings) and Inter (body)
 - `@vercel/analytics` for privacy-friendly page-view analytics on Vercel
 
 ## Run locally
@@ -30,7 +30,7 @@ npm run lint    # ESLint
 
 ## Page sections
 
-1. **Header** — “HU.” mark, name and descriptor, nav (Work, Services, Process, FAQ, About), availability badge, WhatsApp link (icon + label on mobile) and “Start a project” → `#contact`.
+1. **Header** — “HU.” mark with accent dot, name and descriptor, nav (Work, Services, Process, FAQ, About), availability badge, WhatsApp link (green icon button on mobile) and “Start a project” → `#contact`. On mobile it stays on one ≤64 px row with a full-screen menu sheet.
 2. **Hero** — H1, description, “Start a project” / “See project demos” CTAs and the sample “Lead management” dashboard (`LIVE DEMO / SAMPLE DATA`).
 3. **Trust strip** — Clear fixed quotes · Weekly progress updates · You own the code · Replies within 24 hours.
 4. **Projects** (`#work`) — three demo builds with real screenshots, a “Build this for my business” email CTA on each card, and one honest note.
@@ -58,7 +58,7 @@ All placeholder values live in `src/lib/site.ts` and are read from environment v
 | `NEXT_PUBLIC_LINKEDIN_URL` | Optional | `[REPLACE: LinkedIn profile URL]`. Omitted everywhere while empty. |
 | `NEXT_PUBLIC_GITHUB_URL` | Optional | `[REPLACE: GitHub profile URL]`. Omitted everywhere while empty. |
 
-The form posts to Formspree with `Accept: application/json`, shows an inline success label on the button (`Message sent — I will reply within 24 hours`) and resets the fields. On failure it shows an inline error and keeps everything the visitor typed. Until the endpoint is set, submitting shows an inline configuration error asking the visitor to use email or WhatsApp.
+The form posts to Formspree with `Accept: application/json`, shows a green success banner (`Message sent — I will reply within 24 hours`) and resets the fields. On failure it shows a red-tinted error banner and keeps everything the visitor typed. Until the endpoint is set, submitting shows an inline configuration error asking the visitor to use email or WhatsApp.
 
 Also confirm before publishing:
 
@@ -97,7 +97,8 @@ src/
     Why.tsx
     Faq.tsx
     Contact.tsx        dark contact section + details + footer
-    ContactForm.tsx    client form (Formspree/Web3Forms POST with inline states)
+    ContactForm.tsx    client form (Formspree/Web3Forms POST with success/error banners)
+    ScrollReveal.tsx   IntersectionObserver scroll-reveal (fade + 16 px rise, staggered)
     Icons.tsx          inline SVG icons
   lib/
     site.ts            central config + env-driven placeholders + link helpers
@@ -112,9 +113,10 @@ figma/                 reference files exported from the Figma document (design 
 
 ## Interaction & accessibility notes
 
-- **Mobile header** — sticky; navigation becomes a horizontally scrollable row; WhatsApp shows icon + label; buttons are thumb-reachable (≥44 px touch targets).
+- **Mobile header** — sticky single row (≤64 px): logo, 44 px green WhatsApp icon button, 40 px “Start a project” button and a hamburger that opens a full-screen menu sheet (Escape closes, body scroll locks, links stagger in). Buttons are thumb-reachable (≥44 px touch targets).
+- **Scroll reveal** — sections/cards fade in and rise 16 px once via IntersectionObserver; content stays visible without JavaScript and under `prefers-reduced-motion`.
 - **Hero dashboard** — one short orchestrated load sequence, disabled under `prefers-reduced-motion`.
 - **FAQ** — native `<details>/<summary>` accordion (works without JavaScript).
-- **Form** — client-side POST to Formspree/Web3Forms (`Accept: application/json`), success state on the button, error state that keeps the typed message, honeypot field.
+- **Form** — client-side POST to Formspree/Web3Forms (`Accept: application/json`), green success banner + reset, red-tinted error banner that keeps the typed message, honeypot field.
 - **Quality floor** — skip-to-content link, visible keyboard focus rings, aria-labels on icon-only links, AA colour contrast, reduced-motion support, no horizontal scroll from 320 px up.
 - **Security headers** — CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS in `next.config.ts`; CSP allows the form providers and Vercel Analytics.

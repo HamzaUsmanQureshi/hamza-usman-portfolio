@@ -54,7 +54,7 @@ export const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
 
 /** Pre-filled WhatsApp message used by the main WhatsApp CTAs. */
 export const defaultWhatsappMessage =
-  "Hi Hamza, I found your portfolio and I need help with...";
+  "Hi Hamza, I found your portfolio and I need help with:";
 
 export function mailtoLink(subject: string, body?: string) {
   let href = `mailto:${email}?subject=${encodeURIComponent(subject)}`;

@@ -10,10 +10,10 @@ export const navItems = [
 
 // Editable commitments. Only list promises Hamza is willing to keep.
 export const trustPoints = [
-  "CLEAR FIXED QUOTES",
-  "WEEKLY PROGRESS UPDATES",
-  "YOU OWN THE CODE",
-  "REPLIES WITHIN 24 HOURS",
+  "Clear fixed quotes",
+  "Weekly progress updates",
+  "You own the code",
+  "Replies within 24 hours",
 ] as const;
 
 export const projects = [

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Fragment } from "react";
 import { projects } from "@/lib/content";
 import { mailtoLink } from "@/lib/site";
 import { ArrowUpRight } from "./Icons";
@@ -10,7 +9,7 @@ export default function Work() {
   return (
     <section id="work" className="work" aria-labelledby="work-title">
       <div className="container">
-        <div className="work__head">
+        <div className="work__head" data-reveal>
           <p className="eyebrow">PORTFOLIO</p>
           <h2 id="work-title">What I build</h2>
           <p className="work__intro">
@@ -19,15 +18,19 @@ export default function Work() {
           </p>
         </div>
 
-        <div className="work__list">
-          <article className="case-feature" aria-labelledby="case-lead-title">
+        <div className="work__list" data-reveal-group>
+          <article
+            className="case-feature"
+            aria-labelledby="case-lead-title"
+            data-reveal
+          >
             <div className="case-feature__visual">
               <Image
                 src={featured.image.src}
                 alt={featured.image.alt}
                 width={featured.image.width}
                 height={featured.image.height}
-                sizes="(max-width: 900px) 100vw, 700px"
+                sizes="(max-width: 900px) 100vw, 640px"
                 className="case-feature__img"
               />
             </div>
@@ -38,16 +41,13 @@ export default function Work() {
                 {featured.title}
               </h3>
               <p className="case-feature__desc">{featured.description}</p>
-              <p className="case-feature__meta">
-                {featured.tags.map((tag, index) => (
-                  <Fragment key={tag}>
-                    <span>{tag}</span>
-                    {index < featured.tags.length - 1 && (
-                      <span aria-hidden="true">·</span>
-                    )}
-                  </Fragment>
+              <ul className="tag-list case-feature__meta" aria-label="Project focus">
+                {featured.tags.map((tag) => (
+                  <li className="tag-pill" key={tag}>
+                    {tag}
+                  </li>
                 ))}
-              </p>
+              </ul>
               <div className="case-feature__cta">
                 <a
                   className="btn btn--card"
@@ -66,6 +66,7 @@ export default function Work() {
                 className="case-card"
                 key={item.id}
                 aria-labelledby={`case-${item.id}-title`}
+                data-reveal
               >
                 <div className="case-card__media">
                   <Image
@@ -73,7 +74,7 @@ export default function Work() {
                     alt={item.image.alt}
                     width={item.image.width}
                     height={item.image.height}
-                    sizes="(max-width: 760px) 100vw, (max-width: 1268px) 46vw, 560px"
+                    sizes="(max-width: 760px) 100vw, (max-width: 1180px) 46vw, 540px"
                     className="case-card__img"
                   />
                 </div>
@@ -86,16 +87,13 @@ export default function Work() {
                     {item.title}
                   </h3>
                   <p className="case-card__desc">{item.description}</p>
-                  <p className="case-card__meta">
-                    {item.tags.map((tag, index) => (
-                      <Fragment key={tag}>
-                        <span>{tag}</span>
-                        {index < item.tags.length - 1 && (
-                          <span aria-hidden="true">·</span>
-                        )}
-                      </Fragment>
+                  <ul className="tag-list case-card__meta" aria-label="Project focus">
+                    {item.tags.map((tag) => (
+                      <li className="tag-pill" key={tag}>
+                        {tag}
+                      </li>
                     ))}
-                  </p>
+                  </ul>
                   <div className="case-card__cta">
                     <a
                       className="btn btn--card"

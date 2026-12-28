@@ -11,9 +11,11 @@ import {
 } from "@/lib/site";
 import ContactForm from "./ContactForm";
 import {
+  ArrowUpIcon,
   ArrowUpRight,
   GitHubIcon,
   LinkedInIcon,
+  LockIcon,
   WhatsAppIcon,
 } from "./Icons";
 
@@ -26,8 +28,8 @@ export default function Contact() {
   return (
     <footer id="contact" className="contact" aria-labelledby="contact-title">
       <div className="container">
-        <div className="contact__grid">
-          <div className="contact__main">
+        <div className="contact__grid" data-reveal-group>
+          <div className="contact__main" data-reveal>
             <p className="eyebrow contact__eyebrow">CONTACT</p>
             <h2 id="contact-title" className="contact__title">
               Tell me what is slowing you down.
@@ -45,7 +47,7 @@ export default function Contact() {
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
-                <WhatsAppIcon size={17} />
+                <WhatsAppIcon size={18} />
                 WhatsApp me
               </a>
               <a
@@ -57,15 +59,19 @@ export default function Contact() {
               </a>
             </div>
             <p className="contact__promise">Usually replies within 24 hours.</p>
+            <p className="contact__reassure">
+              <LockIcon size={14} />
+              Your details stay private — used only to reply to you.
+            </p>
           </div>
 
-          <div className="contact__form-wrap">
+          <div className="contact__form-wrap" data-reveal>
             <p className="contact__form-title">SEND A MESSAGE</p>
             <ContactForm />
           </div>
         </div>
 
-        <ul className="contact__details" aria-label="Contact details">
+        <ul className="contact__details" aria-label="Contact details" data-reveal>
           <li className="contact__detail">
             <span className="contact__detail-label">EMAIL</span>
             <a
@@ -125,61 +131,97 @@ export default function Contact() {
             </li>
           ) : null}
         </ul>
+      </div>
 
-        <hr className="contact__rule" />
+      <div className="contact__footer-band">
+        <div className="container">
+          <div className="contact__footer-grid" data-reveal>
+            <div className="contact__footer-brand">
+              <p className="contact__brand">
+                HAMZA USMAN — AUTOMATION&nbsp;/&nbsp;WEB &amp; APP DEVELOPMENT
+              </p>
+              {location ? (
+                <p className="contact__descriptor">{location}</p>
+              ) : null}
+              <a className="back-to-top" href="#top">
+                Back to top
+                <ArrowUpIcon size={14} />
+              </a>
+            </div>
 
-        <div className="contact__footer">
-          <div className="contact__footer-brand">
-            <p className="contact__brand">
-              HAMZA USMAN — AUTOMATION&nbsp;/&nbsp;WEB &amp; APP DEVELOPMENT
-            </p>
-            {location ? (
-              <p className="contact__descriptor">{location}</p>
-            ) : null}
+            <nav
+              className="contact__footer-col"
+              aria-label="Contact links"
+            >
+              <ul className="contact__footer-nav">
+                <li>
+                  <a href={`mailto:${email}`}>Email</a>
+                </li>
+                {whatsappNumber ? (
+                  <li>
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Message Hamza on WhatsApp"
+                    >
+                      WhatsApp
+                    </a>
+                  </li>
+                ) : null}
+                {linkedinUrl ? (
+                  <li>
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Hamza Usman on LinkedIn"
+                    >
+                      <LinkedInIcon size={13} />
+                      LinkedIn
+                    </a>
+                  </li>
+                ) : null}
+                {githubUrl ? (
+                  <li>
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Hamza Usman on GitHub"
+                    >
+                      <GitHubIcon size={13} />
+                      GitHub
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
+            </nav>
+
+            <nav className="contact__footer-col" aria-label="Footer">
+              <ul className="contact__footer-nav">
+                <li>
+                  <a href="#work">Work</a>
+                </li>
+                <li>
+                  <a href="#services">Services</a>
+                </li>
+                <li>
+                  <a href="#process">Process</a>
+                </li>
+                <li>
+                  <a href="#faq">FAQ</a>
+                </li>
+                <li>
+                  <a href="#contact">Contact</a>
+                </li>
+              </ul>
+            </nav>
           </div>
 
-          <nav className="contact__footer-nav" aria-label="Footer">
-            <a href="#work">Work</a>
-            <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
-            <a href={`mailto:${email}`}>Email</a>
-            {whatsappNumber ? (
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Message Hamza on WhatsApp"
-              >
-                WhatsApp
-              </a>
-            ) : null}
-            {linkedinUrl ? (
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Hamza Usman on LinkedIn"
-              >
-                <LinkedInIcon size={13} />
-                LinkedIn
-              </a>
-            ) : null}
-            {githubUrl ? (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Hamza Usman on GitHub"
-              >
-                <GitHubIcon size={13} />
-                GitHub
-              </a>
-            ) : null}
-          </nav>
-
-          <p className="contact__copyright">© 2026 Hamza Usman</p>
+          <div className="contact__footer-bottom">
+            <p className="contact__copyright">© 2026 Hamza Usman</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -15,9 +15,9 @@ const activity = [
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="container">
+      <div className="container hero__inner">
         <div className="hero__grid">
-          <div className="hero__copy">
+          <div className="hero__copy" data-reveal>
             <p className="eyebrow">HAMZA USMAN / INDEPENDENT DEVELOPER</p>
             <h1 id="hero-title">
               Automation, websites and web apps that win you customers.
@@ -39,7 +39,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero__visual">
+          <div className="hero__visual" data-reveal>
             <figure className="hero__figure">
               <div
                 className="automation-card"

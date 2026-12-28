@@ -2,13 +2,20 @@
 
 import { useState, type FormEvent } from "react";
 import { email, formEndpoint, web3formsKey } from "@/lib/site";
-import { ArrowUpRight } from "./Icons";
+import { ArrowUpRight, CheckCircleIcon } from "./Icons";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [statusMessage, setStatusMessage] = useState("");
+
+  function clearStatusOnEdit() {
+    if (status === "sent" || status === "error") {
+      setStatus("idle");
+      setStatusMessage("");
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -74,7 +81,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} onInput={clearStatusOnEdit}>
       <div className="field">
         <label htmlFor="cf-name">Your name</label>
         <input
@@ -116,27 +123,32 @@ export default function ContactForm() {
         type="submit"
         disabled={status === "sending"}
       >
-        <span aria-live="polite">
-          {status === "sending"
-            ? "Sending…"
-            : status === "sent"
-              ? "Message sent — I will reply within 24 hours"
-              : "Send message"}
-        </span>
+        <span>{status === "sending" ? "Sending…" : "Send message"}</span>
         <ArrowUpRight />
       </button>
 
       <p className="contact-form__helper">I usually reply within 24 hours.</p>
 
-      <p
-        className={`contact-form__status${
-          status === "error" ? " contact-form__status--error" : ""
-        }`}
-        role="status"
-        aria-live="polite"
-      >
-        {statusMessage}
-      </p>
+      {status === "sent" ? (
+        <p
+          className="contact-form__status contact-form__status--success"
+          role="status"
+          aria-live="polite"
+        >
+          <CheckCircleIcon size={16} />
+          <span>Message sent — I will reply within 24 hours</span>
+        </p>
+      ) : null}
+
+      {status === "error" ? (
+        <p
+          className="contact-form__status contact-form__status--error"
+          role="alert"
+          aria-live="assertive"
+        >
+          <span>{statusMessage}</span>
+        </p>
+      ) : null}
     </form>
   );
 }

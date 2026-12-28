@@ -1,5 +1,5 @@
-import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+﻿import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import {
   city,
@@ -21,9 +21,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Hamza Usman — Automation & Web App Developer",
+        alt: "Hamza Usman â€” Automation & Web App Developer",
       },
     ],
   },
@@ -84,7 +85,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f9f9f7",
+  themeColor: "#FAFAF7",
 };
 
 const sameAs = [linkedinUrl, githubUrl].filter(Boolean);
@@ -176,7 +177,7 @@ function JsonLd({ data }: { data: object }) {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
         {children}
         <JsonLd data={personSchema} />

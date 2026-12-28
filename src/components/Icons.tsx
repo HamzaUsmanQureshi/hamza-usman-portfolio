@@ -69,6 +69,190 @@ export function CheckIcon({ className, size = 14 }: IconProps) {
   );
 }
 
+export function CheckCircleIcon({ className, size = 18 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="9.25"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="m8.2 12.2 2.55 2.55 5-5.15"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function BoltIcon({ className, size = 22 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M13.2 2.75 5.4 13.1h5.5l-.9 8.15 8.6-11.15h-5.7l.3-7.35Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function StorefrontIcon({ className, size = 22 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M4.25 10.25v8.5a1 1 0 0 0 1 1h13.5a1 1 0 0 0 1-1v-8.5M3.5 9.65 5.1 4.9a1 1 0 0 1 .95-.65h11.9a1 1 0 0 1 .95.65l1.6 4.75"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M3.5 9.75c0 1.1.85 2 1.9 2s1.9-.9 1.9-2c0 1.1.85 2 1.9 2s1.9-.9 1.9-2c0 1.1.85 2 1.9 2s1.9-.9 1.9-2c0 1.1.85 2 1.9 2s1.9-.9 1.9-2c0 1.1.85 2 1.9 2s1.9-.9 1.9-2M9.5 19.75v-4.5h5v4.5"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function DashboardIcon({ className, size = 22 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="3.25"
+        y="4.25"
+        width="17.5"
+        height="15.5"
+        rx="2.2"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+      <path
+        d="M3.5 9.25h17M9.5 9.5v10M12.75 13h4.75M12.75 16.25h3"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function PlugIcon({ className, size = 22 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M9 3.25v5.5M15 3.25v5.5M6.25 8.75h11.5v3.1a5.75 5.75 0 0 1-11.5 0v-3.1ZM12 17.6v3.15"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function LockIcon({ className, size = 14 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="4.75"
+        y="10.25"
+        width="14.5"
+        height="10.5"
+        rx="2.2"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+      <path
+        d="M8.25 10.25V7.75a3.75 3.75 0 0 1 7.5 0v2.5"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function ArrowUpIcon({ className, size = 14 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M10 16.5v-13M4.5 8.75 10 3.25l5.5 5.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function LinkedInIcon({ className, size = 14 }: IconProps) {
   return (
     <svg

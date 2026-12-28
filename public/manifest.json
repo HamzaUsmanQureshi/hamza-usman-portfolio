@@ -4,8 +4,8 @@
   "description": "I help businesses automate enquiries, follow-ups and records, and build fast websites, web apps and dashboards.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f9f9f7",
-  "theme_color": "#f9f9f7",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
   "icons": [
     {
       "src": "/icon.svg",
