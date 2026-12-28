@@ -57,7 +57,8 @@ export default function ContactForm() {
       }
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 45000);
+      // FormSubmit can take up to ~80s while degraded; abort only after 90s.
+      const timeout = setTimeout(() => controller.abort(), 90000);
 
       try {
         const response = await fetch(formEndpoint, {
