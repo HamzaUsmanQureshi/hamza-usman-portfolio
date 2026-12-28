@@ -37,8 +37,9 @@ export const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ?? "";
 export const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL?.trim() ?? "";
 
 /**
- * [REPLACE: form endpoint ID]
+ * [REPLACE: form endpoint ID / URL]
  * Accepts either a bare Formspree form ID (e.g. `abcdwxyz`) or a full URL:
+ * FormSubmit: https://formsubmit.co/ajax/your@email.com
  * Formspree: https://formspree.io/f/YOUR_ID
  * Web3Forms: https://api.web3forms.com/submit (also set NEXT_PUBLIC_WEB3FORMS_KEY)
  */

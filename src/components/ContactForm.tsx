@@ -23,7 +23,7 @@ export default function ContactForm() {
     const data = new FormData(form);
 
     // Honeypot field — bots fill it, people never see it.
-    if (data.get("_gotcha")) return;
+    if (data.get("_honey")) return;
 
     const name = String(data.get("name") ?? "").trim();
     const contact = String(data.get("contact") ?? "").trim();
@@ -112,7 +112,7 @@ export default function ContactForm() {
       <input
         className="contact-form__hp"
         type="text"
-        name="_gotcha"
+        name="_honey"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

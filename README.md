@@ -51,14 +51,14 @@ All placeholder values live in `src/lib/site.ts` and are read from environment v
 | --- | --- | --- |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Yes | `[REPLACE: WhatsApp number, digits only]` e.g. `923001234567`. Used by the header, services and contact WhatsApp CTAs with the pre-filled message. Until set, those links fall back to `#contact` / email. |
 | `NEXT_PUBLIC_SITE_URL` | Yes | `[REPLACE: custom domain]` e.g. `https://hamzausman.dev`. Drives canonical URL, Open Graph/Twitter URLs, JSON-LD, `robots.txt` and `sitemap.xml`. When set to a custom domain, requests to `hamza-usman-portfolio.vercel.app` are 301-redirected to it. |
-| `NEXT_PUBLIC_FORM_ENDPOINT` | Yes | `[REPLACE: form endpoint ID / URL]` Accepts a bare Formspree form ID (e.g. `abcdwxyz`, posted to `https://formspree.io/f/abcdwxyz`) or a full Formspree/Web3Forms URL. |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Yes | Full form URL. Current production value: `https://formsubmit.co/ajax/hamzausmanqureshi0@gmail.com` (FormSubmit AJAX; activate via the first email). Also accepts a bare Formspree form ID or a Formspree/Web3Forms URL. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Only for Web3Forms | Web3Forms access key. Also sent automatically from the form when the endpoint contains `web3forms`. |
 | `NEXT_PUBLIC_LOCATION` | Yes | `[REPLACE: city, Pakistan]` e.g. `Lahore, Pakistan`. Shown in contact details and footer. |
 | `NEXT_PUBLIC_CITY` | Optional | City only, e.g. `Lahore`, used as `addressLocality` with `addressCountry: "PK"` in JSON-LD. Defaults to the first part of `NEXT_PUBLIC_LOCATION`. |
 | `NEXT_PUBLIC_LINKEDIN_URL` | Optional | `[REPLACE: LinkedIn profile URL]`. Omitted everywhere while empty. |
 | `NEXT_PUBLIC_GITHUB_URL` | Optional | `[REPLACE: GitHub profile URL]`. Omitted everywhere while empty. |
 
-The form posts to Formspree with `Accept: application/json`, shows a green success banner (`Message sent — I will reply within 24 hours`) and resets the fields. On failure it shows a red-tinted error banner and keeps everything the visitor typed. Until the endpoint is set, submitting shows an inline configuration error asking the visitor to use email or WhatsApp.
+The form posts to FormSubmit (AJAX) with `Accept: application/json`, shows a green success banner (`Message sent — I will reply within 24 hours`) and resets the fields. On failure it shows a red-tinted error banner and keeps everything the visitor typed. A hidden `_honey` honeypot field filters spam. Until the endpoint is set, submitting shows an inline configuration error asking the visitor to use email or WhatsApp.
 
 Also confirm before publishing:
 
@@ -119,6 +119,6 @@ figma/                 reference files exported from the Figma document (design 
 - **Scroll reveal** — sections/cards fade in and rise 16 px once via IntersectionObserver; content stays visible without JavaScript and under `prefers-reduced-motion`.
 - **Hero dashboard** — one short orchestrated load sequence, disabled under `prefers-reduced-motion`.
 - **FAQ** — native `<details>/<summary>` accordion (works without JavaScript).
-- **Form** — client-side POST to Formspree/Web3Forms (`Accept: application/json`), green success banner + reset, red-tinted error banner that keeps the typed message, honeypot field.
+- **Form** — client-side POST to FormSubmit/Formspree/Web3Forms (`Accept: application/json`), green success banner + reset, red-tinted error banner that keeps the typed message, `_honey` honeypot field.
 - **Quality floor** — skip-to-content link, visible keyboard focus rings, aria-labels on icon-only links, AA colour contrast, reduced-motion support, no horizontal scroll from 320 px up.
 - **Security headers** — CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP and HSTS in `next.config.ts`; CSP allows the form providers and Vercel Analytics.

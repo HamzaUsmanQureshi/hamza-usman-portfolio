@@ -9,10 +9,10 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  `connect-src 'self' https://formspree.io https://api.web3forms.com https://vitals.vercel-insights.com https://va.vercel-scripts.com${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' https://formsubmit.co https://formspree.io https://api.web3forms.com https://vitals.vercel-insights.com https://va.vercel-scripts.com${isDev ? " ws: wss:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://formspree.io https://api.web3forms.com",
+  "form-action 'self' https://formsubmit.co https://formspree.io https://api.web3forms.com",
   "frame-ancestors 'none'",
 ].join("; ");
 
