@@ -107,6 +107,8 @@ public/
   og.png               1200×630 social share image
   apple-touch-icon.png 180×180
   manifest.json
+  hero-bg.webp         hero background image (WebP quality 80; replace from hero-bg.png if assets change)
+  dark-bg.webp         dark contact background image (WebP quality 80; replace from dark-bg.png if assets change)
   demos/               real screenshots of the three demo builds
 figma/                 reference files exported from the Figma document (design source)
 ```
