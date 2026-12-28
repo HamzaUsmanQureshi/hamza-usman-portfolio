@@ -56,17 +56,32 @@ export default function ContactForm() {
         payload.access_key = web3formsKey;
       }
 
-      const response = await fetch(formEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 45000);
 
-      if (!response.ok) {
-        throw new Error(`Form endpoint returned ${response.status}`);
+      try {
+        const response = await fetch(formEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Form endpoint returned ${response.status}`);
+        }
+
+        const result = (await response.json().catch(() => null)) as
+          | { success?: boolean | string }
+          | null;
+        if (result && (result.success === false || result.success === "false")) {
+          throw new Error("Form endpoint rejected the submission");
+        }
+      } finally {
+        clearTimeout(timeout);
       }
 
       setStatus("sent");
