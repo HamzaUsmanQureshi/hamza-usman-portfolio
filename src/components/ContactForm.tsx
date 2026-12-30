@@ -1,188 +1,212 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { email, formEndpoint, web3formsKey } from "@/lib/site";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { formAction } from "@/lib/site";
+import { Icon } from "./Icons";
 
-type Status = "idle" | "sending" | "sent" | "error";
+const serviceOptions = [
+  "AI Automation",
+  "Website Development",
+  "App Development",
+  "Business Automation",
+  "Other",
+];
 
-const submitArrow = (
-  <svg
-    className="arr"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M7 17L17 7M9 7h8v8" />
-  </svg>
-);
+const WHATSAPP_URL = "https://wa.me/923102526300";
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const honeyRef = useRef<HTMLInputElement>(null);
 
-  function clearStatusOnEdit() {
-    if (status === "sent" || status === "error") {
-      setStatus("idle");
-      setErrorMessage("");
-    }
-  }
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("sent") !== "1") return;
+    url.searchParams.delete("sent");
+    window.history.replaceState(
+      window.history.state,
+      "",
+      url.pathname + url.search + url.hash,
+    );
+    const timer = window.setTimeout(() => setSent(true), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
+  useEffect(() => {
+    if (!sent) return;
+    const reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => {
+      bannerRef.current?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "center",
+      });
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, [sent]);
 
-    // Honeypot field — bots fill it, people never see it.
-    if (data.get("_honey")) return;
+  useEffect(() => {
+    const onPageShow = () => setSubmitting(false);
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
-    const name = String(data.get("name") ?? "").trim();
-    const contact = String(data.get("contact") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-
-    if (!formEndpoint) {
-      setStatus("error");
-      setErrorMessage(
-        `The form is not connected yet. Please email ${email} or use WhatsApp instead.`,
-      );
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    if (honeyRef.current?.value) {
+      event.preventDefault();
       return;
     }
-
-    setStatus("sending");
-    setErrorMessage("");
-
-    try {
-      const payload: Record<string, string> = {
-        name,
-        contact,
-        message,
-        _subject: `New project enquiry from ${name || "portfolio visitor"}`,
-      };
-
-      if (contact.includes("@")) {
-        payload.email = contact;
-      }
-
-      if (formEndpoint.includes("web3forms") && web3formsKey) {
-        payload.access_key = web3formsKey;
-      }
-
-      const controller = new AbortController();
-      // FormSubmit can take up to ~80s while degraded; abort only after 90s.
-      const timeout = setTimeout(() => controller.abort(), 90000);
-
-      try {
-        const response = await fetch(formEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`Form endpoint returned ${response.status}`);
-        }
-
-        const result = (await response.json().catch(() => null)) as
-          | { success?: boolean | string }
-          | null;
-        if (result && (result.success === false || result.success === "false")) {
-          throw new Error("Form endpoint rejected the submission");
-        }
-      } finally {
-        clearTimeout(timeout);
-      }
-
-      setStatus("sent");
-      setErrorMessage("");
-      form.reset();
-    } catch {
-      setStatus("error");
-      setErrorMessage(
-        "Something went wrong. Please WhatsApp me instead — it reaches me faster.",
-      );
-    }
-  }
+    setSubmitting(true);
+  };
 
   return (
     <form
-      className="form-card reveal"
+      className="form-card"
       id="contactForm"
+      method="POST"
+      action={formAction}
       onSubmit={handleSubmit}
-      onInput={clearStatusOnEdit}
     >
-      <h3>Send a message</h3>
-
-      {status === "sent" ? (
-        <div className="form-ok" id="formOk" role="status" aria-live="polite">
-          Thank you — your message is on its way. I will reply within 24 hours.
+      {sent && (
+        <div
+          className="form-ok"
+          id="formOk"
+          role="status"
+          aria-live="polite"
+          ref={bannerRef}
+        >
+          Thank you! Your message has been sent successfully. I will get back to
+          you within 24 hours.
+          <a
+            className="form-ok-link"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Need urgent help? Chat on WhatsApp
+          </a>
         </div>
-      ) : null}
+      )}
 
-      {status === "error" ? (
-        <div className="form-err" id="formErr" role="alert" aria-live="assertive">
-          {errorMessage}
-        </div>
-      ) : null}
+      <p className="section-kicker">
+        <span className="kicker-line" aria-hidden="true" />
+        Send a Message
+      </p>
+      <h2 className="form-title">Let&rsquo;s Discuss Your Project</h2>
+      <p className="form-sub">
+        Fill out the form below and I&rsquo;ll get back to you shortly.
+      </p>
 
       <input
+        type="hidden"
+        name="_subject"
+        value="New Project Enquiry — Portfolio Website"
+      />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input
+        type="hidden"
+        name="_next"
+        value="https://hamza-usman-portfolio.vercel.app/contact?sent=1"
+      />
+      <input
+        ref={honeyRef}
         type="text"
         name="_honey"
+        defaultValue=""
         className="hp"
+        style={{ display: "none" }}
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
       />
 
-      <div className="field">
-        <label htmlFor="f-name">Your name</label>
+      <div className="form-row">
+        <div className="field field--icon">
+          <label className="sr-only" htmlFor="f-name">
+            Your Name
+          </label>
+          <Icon name="user" />
+          <input
+            id="f-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Your Name *"
+            required
+          />
+        </div>
+        <div className="field field--icon">
+          <label className="sr-only" htmlFor="f-email">
+            Your Email
+          </label>
+          <Icon name="mail" />
+          <input
+            id="f-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="Your Email *"
+            required
+          />
+        </div>
+      </div>
+
+      <div className="field field--icon">
+        <label className="sr-only" htmlFor="f-phone">
+          Your Phone (Optional)
+        </label>
+        <Icon name="phone" />
         <input
-          id="f-name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          required
+          id="f-phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="Your Phone (Optional)"
         />
       </div>
 
-      <div className="field">
-        <label htmlFor="f-contact">Email or WhatsApp number</label>
-        <input
-          id="f-contact"
-          name="contact"
-          type="text"
-          autoComplete="email"
-          required
-        />
+      <div className="field field--icon field--select">
+        <label className="sr-only" htmlFor="f-service">
+          Select Service
+        </label>
+        <Icon name="layers" />
+        <select id="f-service" name="service" defaultValue="">
+          <option value="">Select Service</option>
+          {serviceOptions.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        <Icon name="chevronDown" className="select-chevron" />
       </div>
 
-      <div className="field">
-        <label htmlFor="f-msg">What do you need?</label>
+      <div className="field field--icon field--textarea">
+        <label className="sr-only" htmlFor="f-msg">
+          Your Message
+        </label>
+        <Icon name="message" />
         <textarea
           id="f-msg"
           name="message"
+          placeholder="Your Message *"
           required
-          placeholder="e.g. We lose enquiries that come on WhatsApp…"
         />
       </div>
 
       <button
-        className="btn btn-primary"
+        className="btn btn-primary form-submit"
         type="submit"
         id="formBtn"
-        disabled={status === "sending"}
+        disabled={submitting}
       >
-        {status === "sending" ? "Sending…" : "Send message"}
-        {submitArrow}
+        <Icon name="send" />
+        <span id="formBtnLabel">{submitting ? "Sending..." : "Send Message"}</span>
+        <Icon name="arrowRight" />
       </button>
-
-      <p className="form-fine">I usually reply within 24 hours.</p>
     </form>
   );
 }

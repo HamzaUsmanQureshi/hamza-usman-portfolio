@@ -30,28 +30,16 @@ export const city =
   location.split(",")[0]?.trim() ||
   "";
 
-/** [REPLACE: url] LinkedIn profile URL. Leave empty to omit the link. */
-export const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ?? "";
-
-/** [REPLACE: url] GitHub profile URL. Leave empty to omit the link. */
-export const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL?.trim() ?? "";
+/** Real social profiles (exact URLs, no tracking parameters). */
+export const facebookUrl = "https://www.facebook.com/share/1c1CxToDrQ/";
+export const linkedinUrl = "https://www.linkedin.com/in/hamza-usman0";
+export const instagramUrl = "https://www.instagram.com/hamzausmanqureshi0";
 
 /**
- * [REPLACE: form endpoint ID / URL]
- * Accepts either a bare Formspree form ID (e.g. `abcdwxyz`) or a full URL:
- * FormSubmit: https://formsubmit.co/ajax/your@email.com
- * Formspree: https://formspree.io/f/YOUR_ID
- * Web3Forms: https://api.web3forms.com/submit (also set NEXT_PUBLIC_WEB3FORMS_KEY)
+ * Native FormSubmit endpoint (no `/ajax/`). Plain form POST works with
+ * FormSubmit's Cloudflare challenge; AJAX preflights are blocked.
  */
-const rawFormEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() ?? "";
-export const formEndpoint = !rawFormEndpoint
-  ? ""
-  : /^https?:\/\//i.test(rawFormEndpoint)
-    ? rawFormEndpoint
-    : `https://formspree.io/f/${rawFormEndpoint
-        .replace(/^\/+|\/+$/g, "")
-        .replace(/^f\//, "")}`;
-export const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
+export const formAction = "https://formsubmit.co/hamzausmanqureshi0@gmail.com";
 
 /** Pre-filled WhatsApp message used by the main WhatsApp CTAs. */
 export const defaultWhatsappMessage =
@@ -85,8 +73,8 @@ export function formatWhatsappNumber(digits: string) {
 }
 
 export const siteName = "Hamza Usman";
-export const jobTitle = "Automation & Web App Developer";
+export const jobTitle = "AI Automation Developer & Web App Development Expert";
 export const metaTitle =
-  "Hamza Usman — Automation & Web App Developer | Pakistan";
+  "Hamza Usman — AI Automation Developer & Web App Development Expert";
 export const metaDescription =
-  "I help businesses automate enquiries, follow-ups and records, and build fast websites, web apps and dashboards. Available for new projects.";
+  "Hamza Usman is an AI Automation Developer and Web & App Development Expert building intelligent automation, modern websites, mobile apps and business dashboards for clients worldwide.";

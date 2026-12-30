@@ -1,10 +1,11 @@
 ﻿import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import {
   city,
   email,
-  githubUrl,
+  facebookUrl,
+  instagramUrl,
   jobTitle,
   linkedinUrl,
   metaDescription,
@@ -12,35 +13,35 @@ import {
   siteName,
   siteUrl,
 } from "@/lib/site";
-import { faqItems, services } from "@/lib/content";
+import { servicesDetail } from "@/lib/content";
+import SiteScripts from "@/components/SiteScripts";
 import "./globals.css";
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: metaTitle,
+  title: {
+    default: metaTitle,
+    template: `%s | ${siteName}`,
+  },
   description: metaDescription,
   keywords: [
     "Hamza Usman",
-    "automation developer",
+    "AI automation developer",
     "workflow automation",
     "AI agents",
-    "web app development",
-    "website development",
-    "e-commerce development",
-    "dashboards",
+    "web development",
+    "app development",
+    "business automation",
+    "n8n",
+    "Laravel",
+    "Flutter",
     "Pakistan",
   ],
   authors: [{ name: siteName }],
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Hamza Usman â€” Automation & Web App Developer",
+        alt: "Hamza Usman — AI Automation Developer & Web App Development Expert",
       },
     ],
   },
@@ -85,10 +86,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAFAF7",
+  themeColor: "#001638",
 };
 
-const sameAs = [linkedinUrl, githubUrl].filter(Boolean);
+const sameAs = [facebookUrl, linkedinUrl, instagramUrl];
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -98,11 +99,14 @@ const personSchema = {
   email,
   url: `${siteUrl}/`,
   knowsAbout: [
+    "AI Automation",
     "Workflow Automation",
-    "AI Agents",
     "Web Development",
-    "Dashboards",
-    "E-commerce",
+    "App Development",
+    "Business Automation",
+    "n8n",
+    "Laravel",
+    "Flutter",
   ],
   areaServed: "Worldwide",
   ...(city
@@ -140,28 +144,15 @@ const professionalServiceSchema = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services",
-    itemListElement: services.map((service) => ({
+    itemListElement: servicesDetail.map((service) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        name: service.title,
+        name: service.eyebrow,
         description: service.description,
       },
     })),
   },
-};
-
-const faqPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqItems.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
 };
 
 function JsonLd({ data }: { data: object }) {
@@ -177,17 +168,12 @@ function JsonLd({ data }: { data: object }) {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={poppins.variable}>
       <body>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js');",
-          }}
-        />
         {children}
         <JsonLd data={personSchema} />
         <JsonLd data={professionalServiceSchema} />
-        <JsonLd data={faqPageSchema} />
+        <SiteScripts />
         <Analytics />
       </body>
     </html>

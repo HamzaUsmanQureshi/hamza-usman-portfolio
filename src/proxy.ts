@@ -34,6 +34,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|icon.svg|apple-touch-icon.png|og.png|manifest.json|robots.txt|sitemap.xml|demos/).*)",
+    "/((?!_next/static|_next/image|icon.svg|apple-touch-icon.png|og.png|manifest.json|robots.txt|sitemap.xml|demos/|images/|Hamza-Usman-CV.pdf).*)",
   ],
 };
