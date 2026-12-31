@@ -1,9 +1,9 @@
+import InitialsAvatar from "./InitialsAvatar";
 import { Icon, Stars } from "./Icons";
 
 export type SliderTestimonial = {
   name: string;
   role: string;
-  avatar: string;
   quote: string;
 };
 
@@ -32,14 +32,7 @@ export default function TestimonialSlider({
             hidden={index !== 0}
           >
             <div className="slide-avatar">
-              <img
-                src={item.avatar}
-                alt=""
-                width={84}
-                height={84}
-                loading="lazy"
-                decoding="async"
-              />
+              <InitialsAvatar name={item.name} />
             </div>
             <figcaption className="slide-content">
               <div className="slide-head">

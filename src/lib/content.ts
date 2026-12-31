@@ -248,7 +248,6 @@ export const testimonials = [
   {
     name: "Ahmed Raza",
     role: "CEO, Fit-Zone UAE",
-    avatar: "/images/avatar-ahmed.jpg",
     quote:
       "Hamza Usman delivered an outstanding platform. Professional, on time and with excellent support!",
     badge: "Fit-Zone Gym Platform",
@@ -257,7 +256,6 @@ export const testimonials = [
   {
     name: "Dr. Asad Mahmood",
     role: "Director, Jamia Faizan-e-Gaziyan",
-    avatar: "/images/avatar-asad.jpg",
     quote:
       "A highly skilled developer. The institute management system was exactly what we needed. Highly recommended!",
     badge: "Institute Management System",
@@ -266,7 +264,6 @@ export const testimonials = [
   {
     name: "Mufti Imran Khan",
     role: "Islamic Scholar",
-    avatar: "/images/avatar-imran.jpg",
     quote:
       "Very professional work with deep understanding of our requirements. May Allah bless his efforts.",
     badge: "Islamic Website & Tools",
@@ -275,7 +272,6 @@ export const testimonials = [
   {
     name: "Usman Tariq",
     role: "Business Owner",
-    avatar: "/images/avatar-usman.jpg",
     quote:
       "Excellent service! The automation solutions saved us time and increased our productivity.",
     badge: "Business Automation",
@@ -284,7 +280,6 @@ export const testimonials = [
   {
     name: "Bilal Ahmed",
     role: "Entrepreneur",
-    avatar: "/images/avatar-bilal.jpg",
     quote:
       "Professional approach, great communication and top-notch quality. Will work again!",
     badge: "Website Development",
@@ -293,7 +288,6 @@ export const testimonials = [
   {
     name: "Hafiz Muhammad Ali",
     role: "Islamic Institute",
-    avatar: "/images/avatar-hafiz.jpg",
     quote:
       "Outstanding work on our student app. Very cooperative and delivered beyond expectations.",
     badge: "Student Mobile App",
@@ -305,21 +299,18 @@ export const sliderTestimonials = [
   {
     name: "Ahmed Raza",
     role: "CEO, Fit-Zone UAE",
-    avatar: "/images/avatar-ahmed.jpg",
     quote:
       "Hamza Usman delivered an outstanding gym management platform. Professional, on time and with excellent support. Highly recommended!",
   },
   {
     name: "Dr. Asad Mahmood",
     role: "Director, Jamia Faizan-e-Gaziyan",
-    avatar: "/images/avatar-asad.jpg",
     quote:
       "A highly skilled developer. The institute management system was exactly what we needed. Highly recommended!",
   },
   {
     name: "Mufti Imran Khan",
     role: "Islamic Scholar",
-    avatar: "/images/avatar-imran.jpg",
     quote:
       "Very professional work with deep understanding of our requirements. May Allah bless his efforts.",
   },

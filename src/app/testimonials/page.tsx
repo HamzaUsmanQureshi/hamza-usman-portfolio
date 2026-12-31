@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import CtaBand from "@/components/CtaBand";
+import InitialsAvatar from "@/components/InitialsAvatar";
 import { Icon, Stars } from "@/components/Icons";
 import {
   clientLogos,
@@ -73,15 +74,7 @@ export default function TestimonialsPage() {
                   <Icon name="quote" />
                 </span>
                 <div className="tm-head">
-                  <img
-                    className="tm-avatar"
-                    src={item.avatar}
-                    alt=""
-                    width={78}
-                    height={78}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <InitialsAvatar name={item.name} className="tm-avatar" />
                   <div>
                     <b>{item.name}</b>
                     <span className="tm-role">{item.role}</span>
