@@ -248,59 +248,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section
-        className="home-testimonials"
-        aria-labelledby="home-testimonials-title"
-      >
-        <div className="container">
-          <div className="home-testimonials-head reveal">
+      {/* Testimonial + contact split */}
+      <section className="home-split" aria-label="Testimonials and contact">
+        <div className="container home-split-inner">
+          <div className="split-testimonials reveal">
             <p className="kicker kicker--light">Testimonials</p>
-            <h2 id="home-testimonials-title">What Clients Say</h2>
-            <p className="home-testimonials-sub">
-              Trusted by businesses, institutes and individuals worldwide.
-            </p>
+            <h2>What Clients Say</h2>
+            <TestimonialSlider
+              items={sliderTestimonials}
+              variant="dark"
+              showStars={false}
+              className="slider--plain"
+            />
           </div>
-          <div className="home-testimonials-slider reveal">
-            <TestimonialSlider items={sliderTestimonials} variant="dark" />
-          </div>
-        </div>
-      </section>
 
-      {/* Contact */}
-      <section className="home-contact" aria-labelledby="home-contact-title">
-        <div className="container home-contact-inner">
-          <div className="home-contact-main reveal">
-            <span className="home-contact-icon" aria-hidden="true">
-              <Icon name="send" />
-            </span>
-            <div>
-              <h2 id="home-contact-title">
-                Let&rsquo;s Build Something Great Together
-              </h2>
-              <p>Get in touch for your project, quotation or any query.</p>
+          <div className="split-contact reveal">
+            <div className="split-contact-main">
+              <div className="split-contact-heading">
+                <span className="split-plane" aria-hidden="true">
+                  <Icon name="send" />
+                </span>
+                <div>
+                  <h2>Let&rsquo;s Build Something Great Together</h2>
+                  <p>
+                    Get in touch for your project, quotation or any query.
+                  </p>
+                </div>
+              </div>
+              <Link className="btn btn-white" href="/contact">
+                Contact Me
+                <Icon name="arrowRight" />
+              </Link>
             </div>
-            <Link className="btn btn-white" href="/contact">
-              Contact Me
-              <Icon name="arrowRight" />
-            </Link>
+            <ul className="split-contact-list">
+              <li>
+                <Icon name="mail" />
+                <a href={mailtoLink("Project enquiry")}>{email}</a>
+              </li>
+              <li>
+                <Icon name="phone" />
+                <a href={whatsappLink(defaultWhatsappMessage)} {...waProps}>
+                  {phoneText}
+                </a>
+              </li>
+              <li>
+                <Icon name="pin" />
+                <span>{location || "Pakistan & Worldwide"}</span>
+              </li>
+            </ul>
           </div>
-          <ul className="home-contact-list reveal">
-            <li>
-              <Icon name="mail" />
-              <a href={mailtoLink("Project enquiry")}>{email}</a>
-            </li>
-            <li>
-              <Icon name="phone" />
-              <a href={whatsappLink(defaultWhatsappMessage)} {...waProps}>
-                {phoneText}
-              </a>
-            </li>
-            <li>
-              <Icon name="pin" />
-              <span>{location || "Pakistan & Worldwide"}</span>
-            </li>
-          </ul>
         </div>
       </section>
     </PageShell>
