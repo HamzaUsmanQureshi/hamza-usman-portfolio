@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import TestimonialSlider from "@/components/TestimonialSlider";
+import InitialsAvatar from "@/components/InitialsAvatar";
 import { CheckDot, Icon } from "@/components/Icons";
 import {
   homeProjects,
   processSteps,
   serviceCards,
-  sliderTestimonials,
 } from "@/lib/content";
-import {
-  defaultWhatsappMessage,
-  email,
-  formatWhatsappNumber,
-  location,
-  mailtoLink,
-  metaDescription,
-  whatsappLink,
-  whatsappNumber,
-} from "@/lib/site";
+import { metaDescription } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AI Automation Developer & Web App Development Expert",
@@ -34,13 +24,6 @@ const aboutChecks = [
 ];
 
 export default function HomePage() {
-  const waProps = whatsappNumber
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
-  const phoneText = whatsappNumber
-    ? formatWhatsappNumber(whatsappNumber)
-    : "+92 310 2526300";
-
   return (
     <PageShell active="/">
       {/* Hero */}
@@ -248,54 +231,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonial + contact split */}
-      <section className="home-split" aria-label="Testimonials and contact">
-        <div className="container home-split-inner">
-          <div className="split-testimonials reveal">
-            <p className="kicker kicker--light">Testimonials</p>
-            <h2>What Clients Say</h2>
-            <TestimonialSlider
-              items={sliderTestimonials}
-              variant="dark"
-              showStars={false}
-              className="slider--plain"
-            />
-          </div>
-
-          <div className="split-contact reveal">
-            <div className="split-contact-main">
-              <div className="split-contact-heading">
-                <span className="split-plane" aria-hidden="true">
-                  <Icon name="send" />
-                </span>
-                <div>
-                  <h2>Let&rsquo;s Build Something Great Together</h2>
-                  <p>
-                    Get in touch for your project, quotation or any query.
-                  </p>
-                </div>
-              </div>
-              <Link className="btn btn-white" href="/contact">
-                Contact Me
-                <Icon name="arrowRight" />
-              </Link>
+      {/* CTA */}
+      <section className="home-cta" aria-labelledby="home-cta-title">
+        <div className="container">
+          <div className="home-cta-band reveal">
+            <span className="home-cta-avatar" aria-hidden="true">
+              <InitialsAvatar name="Ahmed Raza" />
+            </span>
+            <div className="home-cta-copy">
+              <h2 id="home-cta-title">Have a Project in Mind?</h2>
+              <p>
+                Let&rsquo;s bring your idea to life with modern technology and
+                exceptional support.
+              </p>
             </div>
-            <ul className="split-contact-list">
-              <li>
-                <Icon name="mail" />
-                <a href={mailtoLink("Project enquiry")}>{email}</a>
-              </li>
-              <li>
-                <Icon name="phone" />
-                <a href={whatsappLink(defaultWhatsappMessage)} {...waProps}>
-                  {phoneText}
-                </a>
-              </li>
-              <li>
-                <Icon name="pin" />
-                <span>{location || "Pakistan & Worldwide"}</span>
-              </li>
-            </ul>
+            <Link className="btn btn-white" href="/contact">
+              Let&rsquo;s Build Something Great Together
+              <Icon name="arrowRight" />
+            </Link>
           </div>
         </div>
       </section>
